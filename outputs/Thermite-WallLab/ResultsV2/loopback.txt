@@ -1,0 +1,6 @@
+Settle for 0s. Recording /state for 10s.
+PASS synthetic track with zero radial speed {'status': 'TRACK', 'y_mm': [500, 3500], 'fraction': 0.4, 'valid_windows': 20}
+Settle for 0s. Recording /csi for 10s.
+PASS simulated channel samples (99, 50)
+Settle for 0s. Recording /missing for 10s.
+PASS unsupported endpoint rejected

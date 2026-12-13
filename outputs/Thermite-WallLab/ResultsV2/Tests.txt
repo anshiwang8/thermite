@@ -1,0 +1,26 @@
+test_blind_session (test_lab.Lab.test_blind_session) ... ok
+test_export (test_lab.Lab.test_export) ... ok
+test_invalid_csi (test_lab.Lab.test_invalid_csi) ... ok
+test_radar (test_lab.Lab.test_radar) ... ok
+test_scan (test_lab.Lab.test_scan) ... ok
+test_spectrum (test_lab.Lab.test_spectrum) ... ok
+test_stationary (test_lab.Lab.test_stationary) ... ok
+test_clock_or_stream_reset (test_quality.QA.test_clock_or_stream_reset) ... ok
+test_corrupt_model_detected (test_quality.QA.test_corrupt_model_detected) ... ok
+test_corrupt_reports_cannot_mean_empty (test_quality.QA.test_corrupt_reports_cannot_mean_empty) ... ok
+test_demo_cannot_score_live_data (test_quality.QA.test_demo_cannot_score_live_data) ... ok
+test_drift_abstention (test_quality.QA.test_drift_abstention) ... ok
+test_duplicate_radar_frame (test_quality.QA.test_duplicate_radar_frame) ... ok
+test_fixed_object_persistence_and_removal (test_quality.QA.test_fixed_object_persistence_and_removal) ... ok
+test_human_only_uses_signal (test_quality.QA.test_human_only_uses_signal) ... ok
+test_recovery_with_sparse_losses (test_quality.QA.test_recovery_with_sparse_losses) ... ok
+test_reject_broken_csi (test_quality.QA.test_reject_broken_csi) ... ok
+test_reproduce_fit_and_groups (test_quality.QA.test_reproduce_fit_and_groups) ... ok
+test_unrelated_csv_rejected (test_quality.QA.test_unrelated_csv_rejected) ... ok
+test_varying_phase_and_removal (test_quality.QA.test_varying_phase_and_removal) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.044s
+
+OK
+References frozen. The next 20 trials are for evaluation.

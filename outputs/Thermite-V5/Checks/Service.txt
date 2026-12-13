@@ -1,0 +1,18 @@
+Insertion and service / V5, nominal millimetres
+Printed geometry comes from the Inventor STL exports. Electronics and plugs use reference solids and clearance gauges.
+Moving groups have their own retention screws removed and cable unplugged and moved aside.
+Longitudinal plug and USB sweeps are continuous box gauges. Vertical lifts sample 0 through 26 mm in 0.25 mm steps.
+The lead may flex while disconnecting. Force, hand comfort, manufacturing tolerances and flex life require a physical test.
+
+PASS   Controller body in the installed sled
+PASS   Both installed harnesses against the printed parts
+PASS   Controller plug withdrawal by 6 mm and exit through the front
+PASS   Sensor plug withdrawal by 7 mm and exit with bezel removed
+PASS   USB-C overmould 16 x 8 mm on a straight approach, HY lead removed
+PASS   8 mm access probes to both side edges, 14.2 mm from back datum
+PASS   5.5 mm driver to controller sled with faceplate on
+PASS   5.5 mm driver to all four radar mounts with faceplate off
+PASS   5.5 mm driver to the carrier with faceplate off
+PASS   Controller + sled out through installed bezel, 105 heights
+PASS   Radar stack vertical clearance, bezel off and controller stays, 105 heights
+PASS   Interface lift between the two mounted modules, 105 heights

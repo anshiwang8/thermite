@@ -1,0 +1,4 @@
+using Inventor; using System; using System.Linq; using System.Collections.Generic; using IO=System.IO; public partial class Run { static void P(object x){Console.WriteLine(x);} static string Pt(Point p){return String.Format("({0:F3},{1:F3},{2:F3})",10*p.X,10*p.Y,10*p.Z);} static string B(Box b){return Pt(b.MinPoint)+" - "+Pt(b.MaxPoint);} static string path=IO.Path.GetFullPath(@"..\..\outputs\Thermite-V5\CAD\");  public static void Go(Application app){init(app);a=app;P(path);load();var sk=d.Sketches.Add(d.WorkPlanes[2],false);P(Pt(sk.SketchToModelSpace(p(10,20)))); P(d.WorkPlanes[2].Plane.Normal.Y);
+foreach(Asset x in A.AssetLibraries["Inventor Material Library"].AppearanceAssets)if(x.DisplayName.ToLower().Contains("green")||x.DisplayName.ToLower().Contains("blue")||x.DisplayName.Contains("Gray"))P(x.DisplayName);
+Asset color=doc.ActiveAppearance;foreach(AssetValue v in color)P(v.Name+" "+v.ValueType);
+doc.Close(true);} }

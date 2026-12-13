@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thermite V5 · Room simulator</title>
+<style>@css</style></head>
+<body>
+<header>
+ <div class="brand"><span class="logo" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>Thermite <span class="v5">V5</span></div>
+ <span class="title">Room simulator</span>
+ <nav><button aria-label="Model notes" id="notes"><i data-lucide="book-open"></i><span>Model notes</span></button>
+ <button aria-label="Export run" id="export" class="outline"><i data-lucide="download"></i><span>Export run</span></button>
+ <button id="full" aria-label="Fullscreen" title="Fullscreen"><i data-lucide="maximize"></i></button></nav>
+</header>
+<main>
+ <div class="stage">
+  <section class="world" aria-label="Room and installer">
+   <canvas id="view" aria-label="3D view of the installer, wall and furnished room. Drag to orbit and scroll to zoom."></canvas>
+   <div class="toolbar">
+    <div class="selectbox"><i data-lucide="users"></i><select id="scenario" aria-label="Room scenario">
+     <optgroup label="Synthetic mix">
+      <option value="pair">Two people · One walking</option><option value="crowd">Four people · Slot limit</option>
+     </optgroup>
+     <optgroup label="Held-out X4M200 replay">
+      <option value="standing">One person · Standing</option><option value="rest">One person · Lying down</option>
+      <option value="empty">Empty room · Control</option><option value="false">Empty room · False alert</option>
+     </optgroup>
+    </select><i data-lucide="chevron-down"></i></div>
+    <button aria-label="Test settings" class="panelbtn" id="settings"><i data-lucide="sliders-horizontal"></i>Test settings<span id="modified" hidden></span></button>
+    <button id="waves" aria-pressed="true" class="panelbtn" aria-label="Show radar waves" title="Show or hide the radar wave model"><i data-lucide="radio"></i><span>Waves</span></button>
+    <div class="tools"><button id="truth" aria-pressed="true" title="Mark actual room positions on the floor" aria-label="Show room positions"><i data-lucide="map-pin"></i></button>
+    <button id="wall" aria-pressed="false" title="Restore the full partition" aria-label="Show full wall"><i data-lucide="panels-left-bottom"></i></button></div>
+   </div>
+   <div id="tag" hidden><span>V5</span></div>
+   <div id="personTag" hidden></div>
+   <section class="wavebar" id="wavebar" hidden aria-label="Simulated radar propagation">
+    <div class="keygroup"><b>Modelled waves</b><div class="wavekey"><span>Transmit</span><span>Echo</span><span>Bounce</span></div></div>
+    <div class="reading"><span id="lossTitle">Wall loss</span><b id="rfLoss">—</b></div>
+    <div class="reading"><span id="rfTitle">Interference</span><b id="rfValue">—</b></div>
+    <div class="smallgraph"><canvas id="rfCurve" width="425" height="94" role="img" aria-label="Modelled interference from 24 to 24.25 GHz"></canvas><div><span>24.00</span><span>24.25 GHz</span></div></div>
+    <button id="examine" aria-label="Inspect interference" title="Inspect interference and change wall or frequency">Inspect<i data-lucide="chevron-right"></i></button>
+   </section>
+   <div class="camera" aria-label="Camera views">
+    <button data-view="auto" aria-pressed="true"><i data-lucide="video"></i>Auto</button>
+    <button data-view="mount"><i data-lucide="hand"></i>Mount</button>
+    <button data-view="cad"><i data-lucide="cpu"></i>Sensor</button>
+    <button data-view="wide"><i data-lucide="box"></i>Cutaway</button>
+    <button data-view="room"><i data-lucide="armchair"></i>Room</button>
+    <button data-view="top"><i data-lucide="scan"></i>Plan</button>
+   </div>
+   <button id="reset" hidden><i data-lucide="rotate-3d"></i>Reset view</button>
+   <div id="loading" role="status"><span class="spinner"></span>Preparing the V5 assembly</div>
+  </section>
+  <aside aria-label="Simulated phone display">
+   <div class="phone">
+    <div class="glass">
+     <div class="system"><span id="clock">00:00</span><div class="island"></div><span class="bars"><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+     <div class="phhead"><strong>Thermite</strong><span class="sim">SIM</span><div id="live">Ready</div></div>
+     <div class="phline"><span>V5 tracks</span><small id="monitor">MULTI · SIMULATED</small></div>
+     <canvas id="map" width="600" height="368" role="img" aria-label="Simulated V5 target positions and recent trails"></canvas>
+     <div id="slots"></div>
+     <div class="lab">
+      <div class="phline"><span>Frozen model</span><small id="source">UWB MIX</small></div>
+      <div class="raster"><div><span>5.5 m</span><span>0.8 m</span></div><canvas id="heat" width="510" height="132" role="img" aria-label="Range by time plot of signal variation"></canvas></div>
+      <div class="ticks"><span>0 s</span><span>20 s</span><span>40 s</span></div>
+      <div id="verdict" aria-live="polite"></div>
+      <div class="metric"><span>Peak rule</span><span id="peak"></span></div>
+      <div class="metric"><span>Logistic margin</span><span id="logit"></span></div>
+     </div>
+     <div class="home"></div>
+    </div>
+   </div>
+  </aside>
+ </div>
+ <div id="finding"><div><i data-lucide="scan-line"></i><strong id="count"></strong></div><span id="insight"></span><button id="jump">View result<i data-lucide="skip-forward"></i></button></div>
+ <section class="transport" aria-label="Playback controls">
+  <button id="replay" title="Replay placement" aria-label="Replay placement"><i data-lucide="rotate-ccw"></i></button>
+  <button id="play" title="Play or pause" aria-label="Play"><i data-lucide="play"></i></button>
+  <output id="time">00:00 <span>/ 00:45</span></output>
+  <div class="scrubber">
+   <div class="captions"><button id="mountstart">Placement</button><button id="capture">40 s sample</button><button id="finish">Result</button></div>
+   <div class="track"><span class="tick"></span><input id="seek" aria-label="Simulation time in seconds" type="range" min="0" max="45" step=".01" value="0"></div>
+  </div>
+  <select id="speed" class="outline" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+ </section>
+</main>
+<dialog id="interference">
+ <div class="dh"><h2>Radar interference</h2><button class="close" aria-label="Close"><i data-lucide="x"></i></button></div>
+ <div class="body">
+  <div class="row2">
+   <label>Reflector<select id="focus"></select></label>
+   <label>114 mm partition<select id="partition"><option value="gypsum">Drywall · 13 / 88 / 13</option><option value="double">Drywall · 26 / 62 / 26</option><option value="concrete">Solid concrete</option><option value="air">Air reference</option></select></label>
+  </div>
+  <div class="bounceopts">
+   <label><input type="checkbox" id="floorBounce" checked> Floor bounce</label>
+   <label><input type="checkbox" id="backBounce" checked> Back wall bounce</label>
+  </div>
+  <div class="diagnostic">
+   <div class="rfTabs"><button id="bandTab" aria-pressed="true">Frequency response</button><button id="spaceTab" aria-pressed="false">Local interference</button></div>
+   <div class="freqline"><label for="rfFreq">Frequency sample</label><output id="freqLabel"></output></div>
+   <canvas id="rfDetail" width="1000" height="225" role="img" aria-label="Echo change due to multipath at frequencies across the radar band"></canvas>
+   <div id="spatial" hidden>
+    <canvas id="fringes" width="960" height="240" role="img" aria-label="Local interference on a horizontal 80 by 20 mm patch centred on the selected reflector. The top edge is farther into the room."></canvas>
+    <div class="ends"><span>−6 dB</span><span>80 × 20 mm · Top view</span><span>+6 dB</span></div>
+    <div id="spatialValue"></div>
+   </div>
+   <input type="range" min="24000" max="24250" step="1" value="24125" id="rfFreq">
+   <div class="ends"><span>24.00 GHz</span><span>24.25 GHz</span></div>
+   <div id="effect"></div>
+  </div>
+  <div id="pathTable"></div>
+  <h3>One pass through the partition</h3><div class="power"><i></i><i></i><i></i></div><div id="fractions"></div>
+  <p id="budget"></p>
+  <p class="caveat">The model compares the direct echo with all selected paths at one frequency. Drywall layers are board, air and board in millimetres. These settings affect the wave model only. V5 tracks and the separate frozen UWB replay stay unchanged.</p>
+ </div>
+ <div class="actions"><button id="rfDefault" class="outline">Reset waves</button><button class="solid close">Done</button></div>
+</dialog>
+<dialog id="options">
+ <div class="dh"><h2>Test settings</h2><button class="close" aria-label="Close"><i data-lucide="x"></i></button></div>
+ <div class="fields">
+  <label>Radar mode<select id="mode"><option value="multi">Multi · up to 3 slots</option><option value="single">Single · 1 slot</option></select></label>
+  <p>Multi is selected for the simulation. The V5 firmware leaves the module’s startup mode unchanged.</p>
+  <label>V5 report test<select id="stress"><option value="clean">Continuous reports</option><option value="still">Lose still targets</option><option value="gap">Interrupt the stream</option><option value="zero">No tracks through panel</option></select></label>
+  <p id="stressdesc"></p>
+  <label>UWB echo amplitude<select id="gain"><option value="0">100% · Reference mix</option><option value="1">25% · Reduced</option><option value="2">6% · Weak</option><option value="3">0% · Background only</option></select></label>
+  <p id="gaindesc"></p>
+ </div>
+ <div class="actions"><button id="defaults" class="outline">Restore defaults</button><button class="solid close">Done</button></div>
+</dialog>
+<dialog id="info">
+ <div class="dh"><h2>How to read this run</h2><button class="close" aria-label="Close"><i data-lucide="x"></i></button></div>
+ <div class="body">
+ <h3>What to compare</h3><p id="specific"></p>
+ <h3>Radio waves and interference</h3><p>After placement, choose Waves, then Inspect. Cyan crests travel outward. Amber echoes return from the people. Violet paths bounce off the wood floor and the far wall for the selected person. Propagation is slowed and the spacing enlarged for visibility. Brightness is compressed.</p>
+ <p>The curve compares the calculated echo with the direct path alone at each frequency. Above zero, reflections strengthen the echo. Below zero, they weaken it. The selected frequency starts at 24.125 GHz, with a wavelength of 12.4 mm. The example sweep covers the specified band. Actual chirp settings and receiver processing are unknown.</p>
+ <p>Wall loss covers both crossings. The material estimates use ITU-R P.2040-4, Table 3. The calculation uses point reflectors, mirror paths, transverse electric polarization and ideal smooth surfaces. It omits the antenna near field, studs, furniture scattering, body shape and other radio sources. The displayed wave model does not determine which V5 slots appear.</p>
+ <h3>The room</h3><p>The 126 × 98 × 28.6 mm docked assembly comes from the V5 CAD export. Its radar centre is 1.35 m high. The room, 114 mm partition and hand motion illustrate a test setup. The cutaway exposes the room. Restoring the full wall changes visibility only. Floor rings and dashed lines mark the simulated people and their positions.</p>
+ <h3>V5 tracks</h3><p>The upper plot uses simulated reports generated from the animation at 10 Hz. The original V5 firmware decoder processes each packet. Horizontal X and forward Y are in metres. Trails cover 2 seconds. Slot numbers can change between reports. The rings show distance, with no coverage guarantee.</p>
+ <p>Use Test settings to simulate still targets dropping out or reports expiring after 1 s. A fresh zero-slot report and an expired frame mean different things. Neither establishes vacancy.</p>
+ <h3>Frozen model</h3><p>The lower plot shows variation in X4M200 range bins over time. Brighter yellow means more variation. Both rules use the complete 40 seconds at 17 Hz. The peak rule flags above 182.894. A positive logistic margin is a second flag. Neither output counts or locates people.</p>
+ <p>The stock Rd-03D_V2 provides tracks. It cannot supply these raw X4M200 inputs. The phone brings both streams together for comparison. It is a simulation interface.</p>
+ <p id="origin"></p>
+ <h3>Checks before hardware</h3><p>Test the slot limit, the difference between stale and empty reports, and the response to weaker echoes. Validate real wall transmission, stationary targets, operator-side interference and mechanical retention separately. No safety or occupancy decision should rely on this demo.</p>
+ <h3>Controls</h3><p>Drag to orbit, use the wheel to zoom, and right-drag to pan. Space plays or pauses. Arrow keys step one second. Select replay to watch placement again. Export run saves the complete scenario as CSV.</p>
+ </div>
+</dialog>
+<script>const assets=@assets;</script><script>@code</script></body></html>
+
+

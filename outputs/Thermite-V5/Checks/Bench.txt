@@ -1,0 +1,2 @@
+PASS  Offline bench self-test. Redaction, repeated-frame expiry, faults, restart and voltage trend.
+PASS  Loopback HTTP to synthetic native decoder output. 16 responses including all 11 fixtures. Summary omitted coordinates.

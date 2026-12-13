@@ -1,0 +1,5 @@
+Software integration with the local WallLab radar reader. No device or scene captures.
+PASS  --stream   200 polls, 100 unique frames. Reader returned TRACK.
+PASS  --empty-stream   200 polls, 100 unique frames. Reader returned NO_EVIDENCE.
+PASS  A single repeated report fails the minimum independent-frame check.
+Test vector uses zero velocity for the occupied slot. This tests parsing only, not sensitivity.

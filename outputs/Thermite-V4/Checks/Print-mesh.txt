@@ -1,0 +1,11 @@
+Binary STL in mm. 3MF plate has one instance of each piece and a second keeper.
+Triangles     Dimensions (mm)         Volume mm3      Part
+    1156     18.00 x 18.00 x  3.00         841.28     00-Pin-fit-test.stl
+    8040     74.90 x 42.00 x 18.00       14365.12     01-Press-base.stl
+    2892     60.00 x 42.00 x 14.80        6711.25     02-Press-lid.stl
+    2592     80.00 x 50.00 x  8.45        9406.58     03-Drywall-plate.stl
+    4564     85.00 x 55.00 x 12.40       21212.18     04-Loading-tray.stl
+    1372     38.00 x  8.85 x  3.80         913.81     05-Keeper-print-two.stl
+
+PASS for each STL. One connected solid, watertight, positive volume, consistent winding,
+no zero-area facets, lowest Z at zero. Slicer output needs review for each printer.

@@ -1,0 +1,8 @@
+PASS  Manufacturer example, no report at boot, 999/1000 ms boundary and stale data deletion.
+PASS  Empty vs sparse vs 3 slots, zero velocity, signed limits, range and cell filters.
+PASS  All partial lengths, byte-gap threshold, noise, bad tail, UART fault and 32-bit rollover.
+PASS  Single + multi command bytes, ACK gating, unrelated ACK, no automatic writes, fresh resume.
+PASS  Timeout, negative ACK and serial failure in each of three stages, bounded exit and recovery.
+PASS  Credential timeout, sleep/wake, mode menu, cancel, timeout and stale-at-confirm guard.
+PASS  1,000,000 random bytes, 10,000 verified recoveries and short JSON buffer sentinels.
+PASS  WASI + native run produced byte-identical JSON fixtures for all 11 cases.

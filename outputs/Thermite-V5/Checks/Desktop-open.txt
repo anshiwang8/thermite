@@ -1,0 +1,22 @@
+Inventor 2027.1 (Build 311270010, 270A) / clean session / Desktop project
+Local referenced documents 16 / outside references 0
+Occurrences 33
+01 Complete active, visible 33
+02 Inside active, visible 28
+03 Radar cassette active, visible 7
+04 Controller sled active, visible 8
+05 Electronics active, visible 5
+06 Wall face active, visible 3
+07 Dock active, visible 5
+08 Printed parts active, visible 6
+09 Explode ready active, visible 31
+10 Harnesses active, visible 3
+11 Interface active, visible 1
+12 Service window active, visible 33
+Reopened on desktop   updated True (-4.000,-3.000,-8.940) - (122.000,95.000,25.600)
+constraints 99 bad 0    interference count 0
+PASS  Keeper-options\Keeper-1p0.ipt
+PASS  Keeper-options\Keeper-1p4.ipt
+PASS  Keeper-options\Keeper-1p6.ipt
+PASS  Pin-fit-test.ipt
+PASS  Bench-tray.ipt

@@ -1,0 +1,31 @@
+Reference,Quantity,Item,Size or package,Fit and procurement notes
+PCB,1,Thermite carrier 5A,26 x 46 mm,"FR-4, two copper layers, nominal 1.6 mm finished. Four 2.60 mm NPTH on 19 x 38 mm centers."
+J1,1,M5Stack StickC-Plus2 K016-P2,48 x 24 x 13.5 mm,"Complete controller with internal battery and USB-C charger. J1 on the carrier is its harness landing."
+W1,1,HY2.0-4P plug and flexible lead,M5Stack matching lead,"Terminated at controller. Solder free ends after checking continuity. Model uses 1.08 mm OD per wire."
+J2,1,Ai-Thinker Rd-03D_V2,44 x 15 mm,"Confirm revision and actual bare edge thickness. J2 is the sensor harness landing."
+W2,1,Matching Rd-03D_V2 lead,Supplied sensor pigtail,"Use the 4 identified signals only. Confirm plug and any extra contacts. Model uses 0.90 mm OD per wire."
+U1,1,Diodes AP2112K-3.3TRG1,SOT-25,"3.3 V supply for UART pull-ups only. Verify pin 1 orientation."
+D2,1,Nexperia PESD5V0S1BA,SOD323,"5 V bidirectional ESD diode. No sustained overvoltage or reverse polarity protection."
+C1,1,100 nF,0805,"X7R ceramic, 10 V or higher."
+C2,1,10 uF,1206,"X7R ceramic, 10 V or higher. Check effective capacitance at 5 V."
+C3 C4,2,1 uF,0805,"X7R ceramic, 10 V or higher. LDO input and output."
+C5,1,22 uF,1206,"X7R ceramic, 10 V or higher. Check DC bias, controller startup and inrush."
+R1 R2,2,47 ohm,0805,"1 percent, at least 0.125 W. UART series."
+R3 R4,2,10 kohm,0805,"1 percent, at least 0.125 W. 3.3 V pull-ups."
+R5,1,0 ohm link,0805,"Choose a continuous rating of at least 0.5 A. Isolates the sensor plus pull-up supply for measurement when removed."
+TP1 TP2 TP3 TP4 TP5 TP6,6,Test pads on PCB,1.4 mm,"Exposed pads only. No part to buy or paste to apply."
+H1 H2 H3 H4,4,Carrier screws M2 x 5,0.4 mm pitch,"Maximum 4 mm head diameter and 1.5 mm high. Tap chassis first."
+Sled screws,4,M2 x 5,0.4 mm pitch,"Maximum 4 mm head diameter and 1.5 mm high. Separate from the controller inserts."
+Controller bolts,2,M2 x 4,0.4 mm pitch,"From underside of sled into verified inserts. Head at most 3.8 mm diameter by 2 mm. Confirm depth on real unit."
+Keeper screws,4,Nylon M2 x 10 slotted,0.4 mm pitch,"4 mm head by 1.5 mm. Through keeper and tray into tapped plastic. Keep metal away from the antenna."
+Faceplate screws,4,M3 x 8 flat head,0.5 mm pitch,"90 degree countersunk head up to 6 mm diameter. Length includes head. Match recess on sample."
+Wall pins,4,Flat-head steel thumbtack,1.04 mm shank nominal,"Reference head 10.4 x 1.0 mm with 7.94 mm under head. Measure and test with pin coupon before use."
+Print 01,1,Radar tray,Fit plate,Print one.
+Print 02,1,Radar keeper,Fit plate,"1.2 mm default. Use only one thickness. 1.0, 1.4 and 1.6 mm variants supplied."
+Print 03,1,Compute sled,Fit plate,Print one.
+Print 04,1,Chassis,Housing plate,Back face down.
+Print 05,1,Faceplate,Housing plate,Engraved face down.
+Print 06,1,Snap dock,Dock plate,Wall face down.
+Print 07,1,Optional pin guard and bench tray,Dock plate,Remove before mounting.
+Print 00 00A 00B,3,Pin coupon and matching snap samples,Fit plate,"For fit tests only. Keep separate from installed parts."
+Service,1,USB-C data cable,16 x 8 mm maximum tested overmould,"For programming and charging the Stick separately. Unplug the sensor harness before USB service."

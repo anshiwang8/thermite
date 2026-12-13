@@ -1,0 +1,132 @@
+const base='chassis dock pins tray radar rails rfix board bfix sled cpu bolts sfix';
+const notes={
+ frame:['15575e','Chassis and corner posts'],
+ snap:['efaa48','Snap dock and release tabs'],
+ seat:['52858b','Radar tray and controller sled'],
+ guard:['b1d4cf','One-piece radar keeper'],
+ pcb:['177665','Carrier with six test pads'],
+ radar:['163039','Radar module'],
+ gold:['e1ad3b','Antenna face toward wall'],
+ pack:['ffb41b','StickC-Plus2 with internal cell'],
+ bezel:['dce9e6','Front cover and access opening']
+};
+const views=[
+ ['Inside','Inside the housing',base,[14,-17],false,true,0,'118 × 92 × 25.6 mm case','With the arrow up, the radar is on the left and the battery-powered Stick is on the right. Both leads route below the modules. The carrier can lift between the two after unplugging both leads.',['radar','pcb','pack','snap']],
+ ['Assembled','Complete device',base,[23,-23],true,true,0,'126 × 98 × 28.6 mm docked','Depth excludes pin tips. The upper edge of the controller is recessed 4.3 mm behind the front plane. Pressure belongs on the four corner rings. Keep force off the electronics.',['bezel','pack','frame','snap']],
+ ['Radar','Radar and keeper','tray radar rails rfix',[27,-8],false,false,0,'16 × 45 mm radar seat','Remove the cover and unplug the sensor. Undo the four nylon screws. Lift the keeper, then hold the board at the two side recesses. Check the wall-face view for antenna orientation.',['radar','guard','seat','gold']],
+ ['Controller','Controller and sled','sled cpu bolts sfix',[34,-19],false,false,0,'42 × 56.5 mm controller sled','The Stick mounts from beneath with two M2 bolts at 16 mm centres. Verify the actual insert depth. Four separate screws fasten the loaded sled to the chassis.',['pack','seat']],
+ ['Sled lift','Controller removal',base,[41,-15],true,false,75,'26 mm simulated lift','Unplug W1 at the controller and move the cable aside. Remove the four sled screws. Lift the sled and controller straight through the bezel. The radar stays mounted.',['bezel','pack','seat']],
+ ['Electronics','Wiring and carrier','cpu radar board',[11,-14],false,true,0,'26 × 46 mm interface board','J1 on the right goes to the Stick. J2 on the left goes to the radar. The cable ends solder to the carrier and unplug at the modules. Verify all signals on the actual parts.',['radar','pcb','pack']],
+ ['Wall dock','Dock and steel pins','dock pins',[22,-19],false,false,0,'102 × 76 mm pin pattern','The printed ears catch the case. Four separate flat-head tacks hold the dock to the panel. Tip projection is about 6 mm. Fit on a supported scrap sample before testing a load.',['snap']],
+ ['Exploded','Separated components',base,[32,-48],true,false,100,'14 mm Inventor parameter','Select the parts by view for a closer look. The layer spacing follows the Inventor Explode parameter. The rigid tabs are shown in their resting shape. Leads are omitted in separated views.',['bezel','guard','seat','frame','snap']]
+];
+const alternatives=['@open@','@closed@','@exrad@','@ctrl@','@service@','@elec@','@dock@','@exploded@'];
+const hardware=new Set(['rfix','bfix','bolts','sfix','pins','lidfix']);
+let id=0,yaw=14,pitch=-17,mag=1,panX=0,panY=0,dir='iso',queued=false,engine=false;
+const defs=data.instances;
+for(const i of defs) {
+ i.mesh=data.parts[i.mesh];
+ i.rgb=[0,2,4].map(k=>parseInt(i.color.slice(k,k+2),16)/255);
+}
+const dom=(tag,t)=>{const q=document.createElement(tag);if(t!=null)q.textContent=t;return q};
+const label=(k,t)=>{$(k).textContent=t};
+function reset(view) {
+ id=view;
+ const [short,name,keys,angles,cover,cables,split,measure,text,legend]=views[id];
+ $('mobile').value=id;
+ [...$('select').children].forEach((e,j)=>e.setAttribute('aria-pressed',String(j===view)));
+ $('cover').checked=cover;$('cables').checked=cables;$('screws').checked=true;
+ $('split').value=split;
+ label('stage-label',name.toUpperCase());label('kicker',name.toUpperCase());
+ label('measure',measure);label('detail',text);
+ $('legend').replaceChildren();
+ for(const n of legend){const z=dom('div'),k=dom('span');k.style.setProperty('--c','#'+notes[n][0]);k.className='key';z.className='feature';z.append(k,dom('span',notes[n][1]));$('legend').append(z)}
+ $('alt').src=alternatives[id];$('alt').alt=name;
+ label('slider-label',view===4?'Lift the sled':'Separate layers');
+ mag=1;
+ camera('iso');
+}
+function camera(state) {
+ panX=panY=0;dir=state;
+ if(dir==='iso')[yaw,pitch]=views[id][3];
+ else if(dir==='front'){yaw=0;pitch=0}
+ else if(dir==='wall'){yaw=180;pitch=0}
+ request()
+}
+function objects(){
+ const subset=new Set(views[id][2].split(' '));
+ const movable=[0,1,7].includes(id),lift=id===4,electronics=id===5,dock=id===6;
+ const frac=Number($('split').value)/100;
+ $('split').disabled=electronics||dock;
+ $('cover').disabled=!movable;
+ $('cables').disabled=(!movable&&!electronics)||frac>0;
+ $('screws').disabled=electronics;
+ if($('cover').checked && (movable||lift)){subset.add('lid');subset.add('lidfix')}
+ if($('cables').checked && !$('cables').disabled){subset.add('wire1');subset.add('wire2')}
+ if(lift){subset.delete('sfix');subset.add('wire2')}
+ if(!$('screws').checked)for(const i of hardware)subset.delete(i);
+ const spaced=frac>0;
+ label('percent',lift?Math.round(frac*260)/10+' mm':Math.round(frac*100)+'%');
+ document.querySelector('.slider').hidden=electronics||dock;
+ let guide=lift?'Controller lead and sled screws removed for this view.':
+   spaced?'Separated for inspection. Leads are hidden.':'Installed spacing. Rotate to inspect clearances.';
+ label('scale-note',guide);
+ const list=[];
+ for(const part of defs){
+  if(!subset.has(part.group))continue;
+  let dz=lift?(['cpu','sled','bolts'].includes(part.group)?26*frac:0):
+   frac*(id===2?13:id===3?17:14)*part.explode;
+  part.t=[part.position[0],part.position[1],part.position[2]+dz];
+  list.push(part);
+ }
+ return list
+}
+function request() {
+ for(const b of $('camera').children)b.setAttribute('aria-pressed',String(b.dataset.dir===dir));
+ if(queued||!engine)return;
+ queued=true;requestAnimationFrame(()=>{queued=false;if(engine)draw()})
+}
+for(const [i,v] of views.entries()){
+ const b=dom('button');b.type='button';b.append(dom('span',String(i+1).padStart(2,'0')),dom('div',v[0]));b.onclick=()=>reset(i);$('select').appendChild(b);
+ const o=dom('option',v[1]);o.value=i;$('mobile').appendChild(o)
+}
+$('mobile').onchange=e=>reset(Number(e.target.value));
+for(const b of $('camera').children)b.onclick=()=>camera(b.dataset.dir);
+for(const k of ['cover','cables','screws','split'])$(k).oninput=request;
+function pan(x,y){
+ panX=Math.min(.7,Math.max(-.7,panX+x/canvas.clientWidth));
+ panY=Math.min(.7,Math.max(-.7,panY+y/canvas.clientHeight));
+ request()
+}
+function zoom(f,x=0,y=0){
+ const was=mag;mag=Math.min(5,Math.max(.6,mag*f));
+ pan((x-panX*canvas.clientWidth)*(1-mag/was),(y-panY*canvas.clientHeight)*(1-mag/was));
+}
+$('minus').onclick=()=>zoom(1/1.2);$('plus').onclick=()=>zoom(1.2);
+$('fit').onclick=()=>{mag=1;panX=panY=0;request()};
+function orbit(x,y) {
+ yaw=(yaw+x)%360;pitch=Math.min(88,Math.max(-88,pitch+y));dir='orbit';request()
+}
+const pointers=new Map();
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])};
+canvas.onpointermove=e=>{
+ const a=pointers.get(e.pointerId);if(!a)return;
+ const b=[e.clientX,e.clientY];
+ if(pointers.size===1){if(e.shiftKey)pan(b[0]-a[0],b[1]-a[1]);else orbit((a[0]-b[0])*.6,(b[1]-a[1])*.6)}
+ if(pointers.size===2){
+  const q=[...pointers.entries()].find(r=>r[0]!==e.pointerId)[1];
+  const dist=p=>Math.hypot(q[0]-p[0],q[1]-p[1]);
+  if(dist(a)>4) {const c=canvas.getBoundingClientRect();zoom(dist(b)/dist(a),(a[0]+q[0]-c.width)/2-c.left,(a[1]+q[1]-c.height)/2-c.top);pan((b[0]-a[0])/2,(b[1]-a[1])/2)}
+ }
+ pointers.set(e.pointerId,b)
+};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{pointers.delete(e.pointerId)};
+canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(-Math.min(220,Math.max(-220,e.deltaY))*.0018),e.offsetX-canvas.clientWidth/2,e.offsetY-canvas.clientHeight/2)};
+canvas.onkeydown=e=>{
+ if(e.shiftKey&&e.key.startsWith('Arrow'))pan(e.key==='ArrowLeft'?-28:e.key==='ArrowRight'?28:0,e.key==='ArrowUp'?-28:e.key==='ArrowDown'?28:0);
+ else if(e.key==='ArrowLeft')orbit(10,0);else if(e.key==='ArrowRight')orbit(-10,0);
+ else if(e.key==='ArrowDown')orbit(0,10);else if(e.key==='ArrowUp')orbit(0,-10);
+ else if(e.key==='+'||e.key==='=')zoom(1.2);else if(e.key==='-')zoom(1/1.2);
+ else if(e.key==='0'){mag=1;camera('iso')}else return;
+ e.preventDefault()
+};

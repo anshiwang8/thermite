@@ -1,0 +1,7 @@
+PASS  4608 LCD combinations. Font0 cell bounds, overlap, QR privacy and Wi-Fi payload checked.
+OpenCV, native                            40/40
+ZXing, native                             40/40
+ZXing, 90 degree rotation                 40/40
+ZXing, oblique resampling with blur       40/40
+Incorrect decodes   0
+Digital rasters only. These checks do not verify camera acquisition, Wi-Fi association or radio performance.

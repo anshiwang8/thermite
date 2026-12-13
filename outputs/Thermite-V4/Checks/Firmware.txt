@@ -1,0 +1,17 @@
+Processing thermite (platform: espressif32@6.10.0; board: m5stick-c; framework: arduino)
+PLATFORM: Espressif 32 (6.10.0) > M5Stick-C
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+|-- M5Unified @ 0.2.7
+|-- M5GFX @ 0.3.1
+|-- WebServer @ 2.0.0
+|-- WiFi @ 2.0.0
+RAM:   [==        ]  15.0% (used 49200 bytes from 327680 bytes)
+Flash: [========  ]  77.5% (used 1016249 bytes from 1310720 bytes)
+Successfully created esp32 image.
+========================= [SUCCESS] Took 13.01 seconds =========================
+Combined ESP32 image at 0x0, K016-P2 only. SHA-256
+B07A60EF2A6FC431F22279AB9085D0869228BD30A1E9C8F409782F2C4CD21288
+Checksum: 12 (valid)
+Validation Hash: 81b1142765fbd3e93b2af1c6f7b2bea8ec2c3cc49e5bbc0da44ea0589afe240f (valid)

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thermite | Offline lab</title>
+<style>
+:root{color-scheme:light;--ink:#102f39;--teal:#006c60;--warn:#a54621;--line:#cedbd8}
+*{box-sizing:border-box}body{background:#f5f7f3;color:var(--ink);margin:0;font:16px/1.52 'Segoe UI',system-ui,sans-serif}
+main{width:min(940px,92%);margin:32px auto 60px}header,footer,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}small,header b{font:600 13px/1.5 Consolas,monospace;letter-spacing:.10em;color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px}nav{display:flex;gap:18px}h1,h2{line-height:1.1;letter-spacing:-.04em}
+h1{font-size:clamp(36px,6vw,62px);margin:32px 0 12px}h2{font-size:clamp(23px,3vw,32px);margin:6px 0 14px}
+p{max-width:79ch;margin:10px 0 18px}section{padding:clamp(16px,3vw,30px);margin:24px 0;border:1px solid var(--line);background:white;border-radius:12px}
+input{accent-color:var(--teal);cursor:pointer}input[type=range]{width:100%;margin:14px 0}
+button,select{border-radius:6px;border:1px solid #acc1bb;color:var(--ink);background:#fff;padding:9px 14px;font:600 15px 'Segoe UI',system-ui;cursor:pointer}
+button[aria-pressed=true],button:hover{background:var(--ink);color:white;border-color:var(--ink)}.switch{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}label{font-weight:600}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);gap:12px;padding:16px 0;margin:17px 0;font-size:14px}
+strong{font-weight:600}.numbers output{display:block;font-size:clamp(23px,4.6vw,39px);font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.3}
+.hits{color:var(--teal)}.errors{color:var(--warn)}.hint,footer{font-size:14px;color:#4f6268}
+.bar{display:flex;width:100%;height:22px;background:#ecf0f0;border-radius:4px;overflow:hidden;margin:8px 0 12px}
+.bar i{background:var(--teal)}.bar i.warn{background:#b75128}.bar span{background:repeating-linear-gradient(120deg,#f6cc85 0 3px,#fff3dd 3px 6px)}
+table{width:100%;font-size:15px;border-collapse:collapse;margin:16px 0}td,th{text-align:right;padding:9px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}
+th{background:#edf3f0;font-weight:600}.scroller{overflow:auto}.note{padding:15px;background:#eff5f2;border-left:3px solid var(--teal);font-size:15px}
+#holdout label{display:block}select{max-width:100%}#criterion{font:600 18px Consolas,monospace}
+@media(max-width:540px){main{margin-top:16px}section{margin:16px 0}.numbers{gap:6px;font-size:13px}td,th{font-size:14px;padding:7px 5px}body{font-size:15px}button{padding:9px}select{width:100%}}
+</style></head>
+<body><main>
+<header><b>THERMITE &nbsp; / &nbsp; OFFLINE LAB</b><nav><a href="Guide.html">Build guide</a><a href="Guide.html#verified">Results</a></nav></header>
+<h1>Detection before hardware</h1>
+<p>Compare recordings, change a decision rule and inspect failure cases. All data are local. The controls only change this page. Thermite V4 has no measured wall performance yet.</p>
+<section id="holdout">
+<small>01 &nbsp; / &nbsp; HUMAN PRESENCE · MEASURED</small>
+<h2>How long should you listen?</h2>
+<p>Try 20 seconds, then 60. Each uses the same recordings from a different radar, the X4M200. Look at missed detections and false alerts together.</p>
+<div class="switch" id="times" aria-label="Observation period" role="group">
+<button data-d="20">20 s</button><button data-d="30">30 s</button><button data-d="40">40 s</button><button data-d="60">60 s</button><button data-d="vote">2 of 3 × 20 s</button></div>
+<div class="row"><label for="cut">Peak threshold &nbsp; <output id="criterion"></output></label><button id="reset">Restore fitted value</button></div>
+<input id="cut" type="range" min="0" max="1000" step="any" value="183">
+<div class="numbers" aria-live="polite"><div>Occupied flagged<output class="hits" id="hit"></output></div><div>Missed<output id="miss"></output></div><div>Empty alerted<output class="errors" id="false"></output></div></div>
+<div class="row"><label><input id="dev" type="checkbox"> Show training groups instead</label><span id="basis" class="hint"></span></div>
+<p class="hint" id="rule"></p>
+<div class="note">The saved 40-second rule flagged 47 of 49 occupied recordings. The trained logistic classifier flagged 43. Both also flagged 2 of 12 empty controls. The simpler rule remains the reference. A small set of empty recordings gives an uncertain false-alert rate.</div>
+<p class="hint">When training used only the standing setup, the simple rule caught just 11 of 21 lying-down cases in a different setup. Posture, barrier and environment changed together. These tests reuse a <a href="https://zenodo.org/records/10779256">published dataset</a>.</p>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; STATIONARY OBJECTS · MEASURED</small><h2>Does a second model help?</h2>
+<p>The <a href="https://github.com/SulavGaire/StaticSense">StaticSense sample</a> used Wi-Fi in a small shielded enclosure. No wall was involved. Compare the same 35 test files with and without the learned similarity check.</p>
+<label><input type="checkbox" checked id="joint"> Require both change and similarity to placed examples</label>
+<div class="numbers"><div>Object flags<output id="object" class="hits"></output></div><div>Missed or uncertain<output id="uncertain"></output></div><div>Empty alerted<output id="boxfalse" class="errors"></output></div></div>
+<div id="items"></div>
+<p class="hint">Every file is counted. Inconclusive object trials receive no credit. Even the combined rule flags half the empty controls. Treat Wi-Fi as an experiment.</p>
+</section>
+<section>
+<small>03 &nbsp; / &nbsp; STATIONARY RADAR · SIMULATED</small><h2>When should the model abstain?</h2>
+<p>Explore 8,000 generated trials. Each condition uses 500 trials, with the same random inputs paired across conditions. Echo strength and phase drift use simulation units. They do not predict distance or wall material.</p>
+<div class="row"><label for="condition">Condition</label><select id="condition"></select></div>
+<div class="numbers"><div>Change flags<output id="change"></output></div><div>Unstable or recheck<output id="abstain"></output></div><div>No evidence<output id="quiet"></output></div></div>
+<div class="bar"><i id="flags"></i><span id="guard"></span></div>
+<p id="effect" class="hint"></p>
+<div class="note">Try severe drift first with an empty scene and then with an object. The model can reject an unreliable reference, but while it abstains it can also miss a real change. Never interpret a blank result as proof of absence.</div>
+</section>
+<footer><span>Thermite Wall Lab · Software evaluation only</span><a href="Guide.html#physical-trials">Physical trial plan</a></footer>
+</main><script>
+const data=/*PACKED*/null;
+const $=id=>document.getElementById(id);
+let period='40';
+function show(){
+ const p=data.profiles[period], t=+$('cut').value, rows=$('dev').checked?p.dev:p.test;
+ const positives=rows.filter(a=>a[1]), negatives=rows.filter(a=>!a[1]);
+ const hit=positives.filter(a=>a[0]>t).length, fail=negatives.filter(a=>a[0]>t).length;
+ $('criterion').value=t.toFixed(1);
+ $('hit').value=hit+' / '+positives.length;
+ $('false').value=fail+' / '+negatives.length;
+ $('miss').value=positives.length-hit;
+ $('basis').textContent=rows.length+($('dev').checked?' development files':' held-out files');
+ $('rule').textContent=(period==='vote'?'Require agreement in two of three non-overlapping 20-second windows. This takes 60 seconds.':'Use one '+period+'-second window. Each duration has its own fitted threshold.')+' Fitted value '+p.threshold.toFixed(1)+'. Manual tuning here is exploratory.';
+}
+function restore(){
+ $('cut').value=data.profiles[period].threshold;
+ document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===period));
+ show();
+}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{period=b.dataset.d;restore()});
+$('dev').onchange=show;$('cut').oninput=show;$('reset').onclick=restore;restore();
+function box(){
+ const col=Number($('joint').checked),stat=data.static;
+ let n=0;
+ $('items').replaceChildren();
+ for(const [label,raw] of Object.entries({Motor:'motor',Pliers:'pliers',Scissors:'scissor',Screwdriver:'screwdriver',Tweezers:'twizer'})){
+   const a=stat[raw][col]; n+=a;
+   const line=document.createElement('div');line.className='row';line.textContent=label;
+   const v=document.createElement('span');v.textContent=a+' / 5';line.append(v);
+   const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');i.style.width=a*20+'%';bar.append(i);
+   $('items').append(line,bar);
+ }
+ $('object').value=n+' / 25';$('uncertain').value=25-n;$('boxfalse').value=stat.empty[col]+' / 10';
+}
+$('joint').onchange=box;box();
+const options={empty:'Empty scene',drift_in_range:'Empty · small drift',drift_mid:'Empty · moderate drift',drift_beyond_training:'Empty · severe drift',drift_reverse:'Empty · severe reverse drift',brief:'Brief echo',early_removal:'Object removed early',weak:'Weak fixed object',moderate:'Moderate fixed object',strong:'Strong fixed object',weak_near_wall:'Weak object near wall echo',strong_near_wall:'Strong object near wall echo',strong_outside_gate:'Strong object outside range gate',strong_with_drift:'Strong object · small drift',strong_with_severe_drift:'Strong object · severe drift',strong_with_reverse_drift:'Strong object · severe reverse drift'};
+for(const [k,v] of Object.entries(options))$('condition').add(new Option(v,k));
+function stress(){
+ const key=$('condition').value,s=data.metrics.synthetic[key], n=s.recheck+s.unstable;
+ $('change').value=s.change;$('quiet').value=s.no_evidence;$('abstain').value=n;
+ $('flags').style.width=s.change/5+'%';$('guard').style.width=n/5+'%';
+ $('flags').className=key.startsWith('drift')||key==='empty'?'warn':'';
+ $('effect').textContent='Without the drift check, '+s.unguarded+' trials flagged a change. With it, '+s.recheck+' requested a baseline check and '+s.unstable+' were unstable. The striped area counts both types of abstention.';
+}
+$('condition').value='drift_beyond_training';$('condition').onchange=stress;stress();
+</script></body></html>

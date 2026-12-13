@@ -1,0 +1,7 @@
+case,trials,changes,unstable,wider_changes,both
+empty,100,1,0,0,0
+short_transient,100,1,89,0,0
+empty_drift,100,34,0,0,0
+fixed_1,100,57,0,23,0
+fixed_3,100,93,0,76,3
+fixed_10,100,100,0,99,74

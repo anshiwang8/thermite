@@ -1,0 +1,2 @@
+PASS  50000 good and 50000 broken-trailer frames interspersed with noise, seed 4391.
+UART payload corruption cannot generally be detected. The wire protocol has no checksum.

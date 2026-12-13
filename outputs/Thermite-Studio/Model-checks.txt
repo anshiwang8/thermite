@@ -1,0 +1,13 @@
+Original V5 files match the release manifest (124 checks).
+Wall Lab frozen files match the release 2 manifest. Human SHA-256 1641b0bbbbd76c31e75b88eaa265022c1137dba3776e061103d1d1e918d0c9a9
+standing replay matches all three saved held-out features and both model decisions (e6a6caeb9fde).
+rest replay matches all three saved held-out features and both model decisions (cadfc74c5be8).
+empty replay matches all three saved held-out features and both model decisions (53e368d5ce0b).
+false replay matches all three saved held-out features and both model decisions (09418006e72d).
+decision, occupied, flagged 47 of 49 held-out X4M200 sessions. These are not V5 measurements.
+decision, empty, flagged 2 of 12 held-out X4M200 sessions. These are not V5 measurements.
+logistic, occupied, flagged 43 of 49 held-out X4M200 sessions. These are not V5 measurements.
+logistic, empty, flagged 2 of 12 held-out X4M200 sessions. These are not V5 measurements.
+Synthetic feed decoded by V5 radar.h across six scenes, two modes and four report conditions. 19248 time points verified.
+The portable Source rebuild produced the same SHA-256 as Simulator.html.
+Video checked with ffprobe. H.264, 1920 by 1080, 30 fps, 1621 frames, 54.03 s. No audio.

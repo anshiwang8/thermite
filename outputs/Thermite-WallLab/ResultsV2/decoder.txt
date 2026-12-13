@@ -1,0 +1,3 @@
+PASS  Ai-Thinker section 3.6 example (-782, 1713) mm, -16 cm/s, 330 mm.
+PASS  Three slots, positive X, missing slots and empty frame.
+PASS  All partial frame lengths, bad trailer and overlapping header recovery.

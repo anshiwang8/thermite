@@ -1,0 +1,25 @@
+Independent print comparison / Thermite V5
+Reading individual binary STLs and 3MF mesh coordinates from the release files.
+All distances are millimetres. Translations only. Bed size 220 × 220 mm.
+
+1-Fit-first.3mf
+  01-Radar-tray            2928 faces   X  14.00 to  48.00   Y  11.00 to  63.50   Height  3.60
+  02-Radar-keeper          2860 faces   X  56.00 to  88.90   Y  14.00 to  57.80   Height  3.20
+  03-Compute-sled          2308 faces   X  97.00 to 139.00   Y   9.00 to  65.50   Height  4.80
+  00-Pin-fit-test          1156 faces   X 147.00 to 165.00   Y  48.00 to  66.00   Height  3.00
+  00A-Tab                    56 faces   X 148.00 to 165.00   Y   9.00 to  41.00   Height 24.80
+  00B-Receiver              400 faces   X 172.00 to 185.00   Y   9.00 to  41.00   Height 22.40
+
+2-Housing.3mf
+  04-Chassis               8552 faces   X  11.00 to 129.00   Y  10.00 to 102.00   Height 22.40
+  05-Faceplate             5256 faces   X  11.00 to 129.00   Y 110.00 to 202.00   Height  6.40
+
+3-Dock-and-tray.3mf
+  06-Snap-dock             3736 faces   X  14.00 to 140.00   Y   6.00 to 104.00   Height 24.80
+  07-Bench-tray            3328 faces   X  11.00 to 142.90   Y 110.00 to 213.90   Height 12.60
+
+PASS  All 13 STLs and all 10 3MF objects are closed, connected volumes with consistent winding.
+PASS  Every triangle matched its STL with the same orientation. Maximum coordinate difference 0.000000500 mm.
+PASS  All plates start at Z zero with at least 5 mm between the XY boxes of different objects.
+Three alternate keepers are provided individually. Only the 1.2 mm nominal keeper is on plate 1.
+Measurements exclude slicer additions such as brims, purge lines, supports and machine-specific margins.

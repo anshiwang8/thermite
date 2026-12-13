@@ -1,0 +1,5 @@
+Wall transmission, phase, reflection and energy checked at 3468 panel / angle / frequency combinations with an independent matrix method.
+Drywall at normal incidence and 24.125 GHz. Transmission 0.292278, reflection 0.087351, absorption 0.620371, direct echo loss 10.6841 dB.
+Reflection geometry, delays, no-bounce baseline and CSV alignment passed for 3208 occupied time points and both empty scenarios.
+At playback 12 s, P1 echo change 2.45 dB, wall loss 12.40 dB, net -9.95 dB relative to unobstructed direct echo.
+These checks validate the simplified calculation. No measured wall or receiver calibration was used.

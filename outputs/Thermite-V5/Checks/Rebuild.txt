@@ -1,0 +1,11 @@
+Two builds from the same sources in separate project directories, same compiler and OS.
+
+bootloader.bin   17536 bytes
+  Identical SHA-256  3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8
+partitions.bin   3072 bytes
+  Identical SHA-256  148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1
+firmware.bin   998256 bytes
+  Identical SHA-256  662f60d809f576e476044fc419b522cb4394210c9c02eef3260977a8f56e71d4
+
+PASS  Pinned environment compiled from two folders. No Windows user profile paths detected in the firmware images.
+The merged file in this package is validated separately in Image.txt.

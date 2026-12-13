@@ -1,0 +1,13 @@
+Radar fit plate / critical extrusion coordinates
+PrusaSlicer 2.9.6, using the same tool paths as Slicing.txt.
+Positions in mm. The test inspects XY extrusion centre lines for the four locating collars,
+three contact pads (stepped keepers), four tray recesses and four screw clearance passages.
+
+PASS  Tray. Four clearance holes through 12 layers, opening to pockets for the final six layers.
+PASS  1.2 mm keeper. Four rings on all four upper layers, all three contact lands rise 2 layers.
+PASS  1.0 mm keeper. Four rings on all four upper layers, all three contact lands rise 3 layers.
+PASS  1.4 mm keeper. Four rings on all four upper layers, all three contact lands rise 1 layer.
+PASS  1.6 mm keeper. Four rings on all four upper layers, flat lands on the 1.6 mm version.
+
+All five slices retain the modeled step sequence at 0.20 mm.
+Check actual printed fit. Extrusion width, shrinkage, seam buildup and printer calibration affect clearances.

@@ -1,0 +1,4 @@
+PASS  Simulated live updates, two slots, voltage and unit conversion.
+PASS  Empty, expired, reconnected and network-loss states clear stale positions.
+PASS  Local preview at widths 320, 390 and 430 CSS pixels. No page errors.
+Headless Chromium with simulated requests. No physical controller, radar or phone connected.

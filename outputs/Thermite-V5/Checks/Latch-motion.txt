@@ -1,0 +1,19 @@
+Latch motion study | V5
+
+Geometry only. Each side tab is displaced outwards at its lower hook using a cantilever-shaped
+displacement field. This does not model printed material, layer adhesion, force or fatigue.
+Housing removal was sampled at 49 positions from seated to +24 mm, with the tabs held open.
+The straight-pull locked case is the positive control. Pin and wall retention are outside this test.
+
+Tab travel mm     X offset mm     Overlap samples     Peak volume mm3
+    0.00              0.00              39                 87.631
+    1.25              0.00               0                  0.000
+    1.50             -0.24               0                  0.000
+    1.50              0.00               0                  0.000
+    1.50              0.24               0                  0.000
+    1.75             -0.24               0                  0.000
+    1.75              0.00               0                  0.000
+    1.75              0.24               0                  0.000
+
+PASS  Both tabs opened by 1.50 mm clear the sampled travel at +/-0.24 mm lateral offset.
+Test by hand on the separate snap coupons before printing a complete chassis.

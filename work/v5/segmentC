@@ -1,0 +1,152 @@
+
+const renderVertex='#version 300 es\n'+[
+'layout(location=0) in vec3 xyz;',
+'layout(location=1) in vec3 normal;',
+'uniform mat3 rot;',
+'uniform vec3 scale, center, at;',
+'out vec3 nrm;',
+'void main(){',
+' vec3 q=rot*(xyz*0.005+at);',
+' gl_Position=vec4((q-center)*scale,1.);',
+' nrm=rot*normal;',
+'}'].join('\n');
+const renderFragment='#version 300 es\n'+[
+'precision highp float;',
+'in vec3 nrm;',
+'uniform vec3 albedo;',
+'layout(location=0) out vec4 base;',
+'layout(location=1) out vec4 normals;',
+'void main(){',
+' vec3 n=normalize(nrm);',
+' float a=max(0.,dot(n,vec3(-.54,.65,.536)));',
+' float b=max(0.,dot(n,vec3(.81,.28,.51)));',
+' float edge=max(0.,dot(n,vec3(.44,.84,-.31)));',
+' float gloss=max(0.,dot(n,vec3(-.31,.37,.87)));',
+' float light=.58+.4*a+.18*b+.16*edge+.047*n.z+.053*n.y;',
+' float spec=.05*pow(gloss,12.)+.07*pow(edge,5.)+.042*pow(1.-max(n.z,0.),3.);',
+' base=vec4(albedo*light+spec,1.);normals=vec4(n*.5+.5,1.);',
+'}'].join('\n');
+const postVertex='#version 300 es\n'+[
+'out vec2 uv;',
+'void main(){',
+' uv=vec2(float((gl_VertexID << 1) & 2),float(gl_VertexID & 2));',
+' gl_Position=vec4(uv*2.-1.,0.,1.);',
+'}'].join('\n');
+const postFragment='#version 300 es\n'+[
+'precision highp float;',
+'in vec2 uv;',
+'out vec4 result;',
+'uniform highp sampler2D base, normals, depth;',
+'uniform vec2 pixel;',
+'uniform float pxMM;',
+'void main(){',
+' vec4 paint=texture(base,uv);',
+' if(paint.a<.01){result=vec4(0.);return;}',
+' vec3 n=normalize(texture(normals,uv).rgb*2.-1.);',
+' float z=texture(depth,uv).r;',
+' float oc=0.;',
+' float ph=6.2831853*fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));',
+' vec2 dir=vec2(cos(ph),sin(ph));',
+' for(int i=0;i<24;i++){',
+'  float r=max(1.2,(.13+.008*float(i*i))*pxMM);',
+'  dir=mat2(-.73737,.67549,-.67549,-.73737)*dir;',
+'  vec2 dd=round(dir*r);float nextZ=texture(depth,uv+dd*pixel).r;',
+'  vec3 gap=vec3(dd,(z-nextZ)*512.*pxMM);',
+'  float l=length(gap);',
+'  if(nextZ<.999 && l>.01)oc+=max(0.,dot(n,gap)/l-.08)*min(1.,7.*r/l);',
+' }',
+' float shade=max(.42,1.-oc*.078);',
+' result=vec4(paint.rgb*shade,paint.a);',
+'}'].join('\n');
+const gl=ctx;
+let prog,post,fbo,dims=[],textures=[],vertex,present;
+function compile(v,f) {
+ const p=gl.createProgram();
+ for(const [type,src] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]) {
+  const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+  gl.attachShader(p,s);gl.deleteShader(s)
+ }
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p
+}
+const loc=(p,n)=>gl.getUniformLocation(p,n);
+function prepare(){
+ prog=compile(renderVertex,renderFragment);post=compile(postVertex,postFragment);
+ const buffer=gl.createBuffer();vertex=gl.createVertexArray();present=gl.createVertexArray();
+ const bytes=atob(bin),array=new Uint8Array(bytes.length);
+ for(let i=0;i<array.length;i++)array[i]=bytes.charCodeAt(i);
+ gl.bindVertexArray(vertex);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,array,gl.STATIC_DRAW);
+ gl.vertexAttribPointer(0,3,gl.SHORT,false,10,0);gl.vertexAttribPointer(1,3,gl.BYTE,true,10,6);
+ gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.bindVertexArray(null);
+ gl.useProgram(post);
+ ['base','normals','depth'].forEach((n,i)=>gl.uniform1i(loc(post,n),i));
+ dims=[];textures=[];fbo=gl.createFramebuffer();engine=true
+}
+function surface(w,h){
+ if(dims[0]===w&&dims[1]===h)return;
+ dims=[w,h];canvas.width=w;canvas.height=h;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+ for(const t of textures)gl.deleteTexture(t);
+ textures=[];
+ for(let i=0;i<3;i++){
+  const t=gl.createTexture();textures.push(t);
+  gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
+  const isDepth=i===2;
+  gl.texStorage2D(gl.TEXTURE_2D,1,isDepth?gl.DEPTH_COMPONENT24:gl.RGBA8,w,h);
+  for(const a of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,a,gl.NEAREST);
+  for(const a of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,a,gl.CLAMP_TO_EDGE);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,isDepth?gl.DEPTH_ATTACHMENT:gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,t,0)
+ }
+ gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1]);
+ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Drawing buffer unavailable')
+}
+function draw(){
+ const b=canvas.getBoundingClientRect(),dpr=Math.min(2.1,Math.max(2,window.devicePixelRatio||1),1920/Math.max(b.width,b.height));
+ const w=Math.max(4,Math.round(b.width*dpr)),h=Math.max(4,Math.round(b.height*dpr));
+ try{surface(w,h)}catch(e){fail(e);return}
+ const parts=objects();
+ const a=yaw*Math.PI/180,p=pitch*Math.PI/180,sa=Math.sin(a),ca=Math.cos(a),sp=Math.sin(p),cp=Math.cos(p);
+ const rot=[ca,-sa*sp,sa*cp,0,cp,sp,-sa,-ca*sp,ca*cp];
+ const lo=[1e6,1e6,1e6],hi=[-1e6,-1e6,-1e6];
+ for(const item of parts)for(let i=0;i<8;i++) {
+  const [x,y,z]=item.t.map((t,j)=>t+item.mesh.box[j+((i>>j)&1)*3]);
+  for(let j=0;j<3;j++){
+   const v=x*rot[j]+y*rot[j+3]+z*rot[j+6];
+   lo[j]=Math.min(lo[j],v);hi[j]=Math.max(hi[j],v)
+  }
+ }
+ const mid=lo.map((v,i)=>(v+hi[i])/2);
+ const sc=Math.min(.92*w/(hi[0]-lo[0]),.864*h/(hi[1]-lo[1]))*mag;
+ mid[0]-=panX*w/sc;mid[1]+=(.012+panY)*h/sc;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+ gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
+ gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.useProgram(prog);gl.bindVertexArray(vertex);
+ gl.uniformMatrix3fv(loc(prog,'rot'),false,rot);
+ gl.uniform3fv(loc(prog,'center'),mid);gl.uniform3f(loc(prog,'scale'),2*sc/w,2*sc/h,-1/256);
+ const color=loc(prog,'albedo'),pos=loc(prog,'at');
+ for(const obj of parts) {
+  gl.uniform3fv(color,obj.rgb);gl.uniform3fv(pos,obj.t);
+  gl.drawArrays(gl.TRIANGLES,obj.mesh.first,obj.mesh.count)
+ }
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindVertexArray(present);
+ gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(post);
+ textures.forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)});
+ gl.uniform2f(loc(post,'pixel'),1/w,1/h);gl.uniform1f(loc(post,'pxMM'),sc);
+ gl.drawArrays(gl.TRIANGLES,0,3);gl.bindVertexArray(null);
+ $('alt').hidden=true;
+}
+function fail(e){
+ if(e)console.warn('Static CAD view',String(e));
+ engine=false;
+ canvas.hidden=true;$('alt').hidden=false;
+ document.querySelector('.opt').hidden=true;document.querySelector('.slider').hidden=true;
+ document.querySelector('nav').hidden=true;
+ label('source','Static CAD views · 3D requires WebGL 2')
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});
+if(gl){try{prepare()}catch(e){fail(e)}}else fail();
+new ResizeObserver(request).observe(canvas.parentElement);
+reset(0);
+</script>
+</body></html>

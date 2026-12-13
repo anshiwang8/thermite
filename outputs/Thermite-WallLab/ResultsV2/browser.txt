@@ -1,0 +1,2 @@
+PASS Lab phone page in Chrome with mock device, two slots, units, power, blank, offline and recovery.
+PASS offline layout at 320, 390, 850 and 1280 pixels, five time rules, both Wi-Fi models and all 16 simulations.

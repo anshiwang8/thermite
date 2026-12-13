@@ -1,0 +1,1308 @@
+(export
+	(version "E")
+	(design
+		(source "C:\\Users\\anshi\\Documents\\ChatGPT\\thermite\\outputs\\Thermite-V4\\Electronics\\Thermite.kicad_sch")
+		(date "2026-12-11T23:37:21")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "Thermite   /   Battery-powered radar")
+				(company "StickC-Plus2  /  Wi-Fi   /   3.3 V UART   /   38 x 30 mm")
+				(rev "4A")
+				(date "2026-12-11")
+				(source "Thermite.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "100nF")
+			(footprint "Thermite:C0805")
+			(description "Ceramic X7R, 10 V minimum")
+			(fields
+				(field
+					(name "Footprint") "Thermite:C0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Ceramic X7R, 10 V minimum")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "C")
+				(description "Ceramic X7R, 10 V minimum")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f2cad966-2c92-5dee-abb8-7d0df728534d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "10uF")
+			(footprint "Thermite:C1206")
+			(description "Ceramic X7R, 10 V minimum")
+			(fields
+				(field
+					(name "Footprint") "Thermite:C1206")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Ceramic X7R, 10 V minimum")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "C")
+				(description "Ceramic X7R, 10 V minimum")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1b085843-c4e7-53ef-8351-ba9377d61ce7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "1uF")
+			(footprint "Thermite:C0805")
+			(description "Ceramic X7R, 10 V minimum")
+			(fields
+				(field
+					(name "Footprint") "Thermite:C0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Ceramic X7R, 10 V minimum")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "C")
+				(description "Ceramic X7R, 10 V minimum")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "97bb6ffe-f9aa-5dac-b6a1-229ed43d4144")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "1uF")
+			(footprint "Thermite:C0805")
+			(description "Ceramic X7R, 10 V minimum")
+			(fields
+				(field
+					(name "Footprint") "Thermite:C0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Ceramic X7R, 10 V minimum")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "C")
+				(description "Ceramic X7R, 10 V minimum")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3a551407-17ef-5ca8-97c3-0b7fe64d197f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "22uF")
+			(footprint "Thermite:C1206")
+			(description "Ceramic X7R, 10 V minimum")
+			(fields
+				(field
+					(name "Footprint") "Thermite:C1206")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Ceramic X7R, 10 V minimum")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "C")
+				(description "Ceramic X7R, 10 V minimum")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ec676b1d-bf70-522a-9fcc-fb4e04554bc4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "PESD5V0S1BA")
+			(footprint "Thermite:SOD323")
+			(datasheet "https://assets.nexperia.com/documents/data-sheet/PESD5V0S1BA.pdf")
+			(description "Bidirectional transient suppressor")
+			(fields
+				(field
+					(name "Footprint") "Thermite:SOD323")
+				(field
+					(name "Datasheet") "https://assets.nexperia.com/documents/data-sheet/PESD5V0S1BA.pdf")
+				(field
+					(name "Description") "Bidirectional transient suppressor")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "ESD")
+				(description "Bidirectional transient suppressor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7e447c0b-6250-5074-b9ef-59aabc97eae1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H1")
+			(value "M2")
+			(footprint "Thermite:Mount_M2")
+			(description "Non-plated mounting hole, 2.4 mm")
+			(fields
+				(field
+					(name "Footprint") "Thermite:Mount_M2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Non-plated mounting hole, 2.4 mm")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "Hole")
+				(description "Non-plated mounting hole, 2.4 mm")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c70920c5-0d9e-5d89-bd4c-2478d55bcdae")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H2")
+			(value "M2")
+			(footprint "Thermite:Mount_M2")
+			(description "Non-plated mounting hole, 2.4 mm")
+			(fields
+				(field
+					(name "Footprint") "Thermite:Mount_M2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Non-plated mounting hole, 2.4 mm")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "Hole")
+				(description "Non-plated mounting hole, 2.4 mm")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "77f38e4f-d4d4-5582-8815-578a8c35237a")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H3")
+			(value "M2")
+			(footprint "Thermite:Mount_M2")
+			(description "Non-plated mounting hole, 2.4 mm")
+			(fields
+				(field
+					(name "Footprint") "Thermite:Mount_M2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Non-plated mounting hole, 2.4 mm")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "Hole")
+				(description "Non-plated mounting hole, 2.4 mm")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3c6a60f1-3676-56fa-8185-a270299a1514")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H4")
+			(value "M2")
+			(footprint "Thermite:Mount_M2")
+			(description "Non-plated mounting hole, 2.4 mm")
+			(fields
+				(field
+					(name "Footprint") "Thermite:Mount_M2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Non-plated mounting hole, 2.4 mm")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "Hole")
+				(description "Non-plated mounting hole, 2.4 mm")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "39c86081-f8c0-5e02-81ce-3bd8926fc11c")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "StickC-Plus2")
+			(footprint "Thermite:K016_P2_Harness")
+			(datasheet "https://docs.m5stack.com/en/core/StickC-Plus2")
+			(description "K016-P2 module with integral 200 mAh battery, charger, 5 V boost and Wi-Fi. Pin numbers refer to carrier pads.")
+			(fields
+				(field
+					(name "Footprint") "Thermite:K016_P2_Harness")
+				(field
+					(name "Datasheet") "https://docs.m5stack.com/en/core/StickC-Plus2")
+				(field
+					(name "Description") "K016-P2 module with integral 200 mAh battery, charger, 5 V boost and Wi-Fi. Pin numbers refer to carrier pads.")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "StickPlus2")
+				(description "K016-P2 module with integral 200 mAh battery, charger, 5 V boost and Wi-Fi. Pin numbers refer to carrier pads.")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1b7fc70b-9e8b-51b3-a207-553d1bf62d03")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "Rd-03D_V2")
+			(footprint "Thermite:Module_4")
+			(datasheet "https://docs.ai-thinker.com/en/Rd-03D_V2/index.html")
+			(description "Sensor harness. Check plug orientation")
+			(fields
+				(field
+					(name "Footprint") "Thermite:Module_4")
+				(field
+					(name "Datasheet") "https://docs.ai-thinker.com/en/Rd-03D_V2/index.html")
+				(field
+					(name "Description") "Sensor harness. Check plug orientation")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "Module")
+				(description "Sensor harness. Check plug orientation")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6e6f051e-ed31-5673-b3d1-56acbe13a115")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "47R")
+			(footprint "Thermite:R0805")
+			(description "0805 chip resistor, 1 percent")
+			(fields
+				(field
+					(name "Footprint") "Thermite:R0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "0805 chip resistor, 1 percent")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "R")
+				(description "0805 chip resistor, 1 percent")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e4aab45e-79fb-55a8-b166-0bb1c9296015")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "47R")
+			(footprint "Thermite:R0805")
+			(description "0805 chip resistor, 1 percent")
+			(fields
+				(field
+					(name "Footprint") "Thermite:R0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "0805 chip resistor, 1 percent")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "R")
+				(description "0805 chip resistor, 1 percent")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5395fdd7-9734-5242-99c3-55deaeafc917")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "10k")
+			(footprint "Thermite:R0805")
+			(description "0805 chip resistor, 1 percent")
+			(fields
+				(field
+					(name "Footprint") "Thermite:R0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "0805 chip resistor, 1 percent")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "R")
+				(description "0805 chip resistor, 1 percent")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7ac86c44-9b59-58fc-a0cb-2f4370bad22e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "10k")
+			(footprint "Thermite:R0805")
+			(description "0805 chip resistor, 1 percent")
+			(fields
+				(field
+					(name "Footprint") "Thermite:R0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "0805 chip resistor, 1 percent")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "R")
+				(description "0805 chip resistor, 1 percent")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9eda027e-d3bb-5195-b85a-07d6c2d9a75e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "AP2112K-3.3")
+			(footprint "Thermite:SOT23_5")
+			(datasheet "https://www.diodes.com/assets/Datasheets/AP2112.pdf")
+			(description "AP2112K-3.3TRG1 regulator for pull-ups")
+			(fields
+				(field
+					(name "Footprint") "Thermite:SOT23_5")
+				(field
+					(name "Datasheet") "https://www.diodes.com/assets/Datasheets/AP2112.pdf")
+				(field
+					(name "Description") "AP2112K-3.3TRG1 regulator for pull-ups")
+			)
+			(libsource
+				(lib "Thermite")
+				(part "Reg")
+				(description "AP2112K-3.3TRG1 regulator for pull-ups")
+			)
+			(property
+				(name "Sheetname")
+				(value "Thermite")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Thermite.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3828a3a7-3e56-5961-bc10-9deafece5832")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Thermite")
+			(part "C")
+			(description "Ceramic X7R, 10 V minimum")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint") "Thermite:C0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Ceramic X7R, 10 V minimum")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Thermite")
+			(part "ESD")
+			(description "Bidirectional transient suppressor")
+			(docs "https://assets.nexperia.com/documents/data-sheet/PESD5V0S1BA.pdf")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "ESD")
+				(field
+					(name "Footprint") "Thermite:SOD323")
+				(field
+					(name "Datasheet") "https://assets.nexperia.com/documents/data-sheet/PESD5V0S1BA.pdf")
+				(field
+					(name "Description") "Bidirectional transient suppressor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Thermite")
+			(part "Hole")
+			(description "Non-plated mounting hole, 2.4 mm")
+			(fields
+				(field
+					(name "Reference") "H")
+				(field
+					(name "Value") "Hole")
+				(field
+					(name "Footprint") "Thermite:Mount_M2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Non-plated mounting hole, 2.4 mm")
+			)
+		)
+		(libpart
+			(lib "Thermite")
+			(part "Module")
+			(description "Sensor harness. Check plug orientation")
+			(docs "https://docs.ai-thinker.com/en/Rd-03D_V2/index.html")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Module")
+				(field
+					(name "Footprint") "Thermite:Module_4")
+				(field
+					(name "Datasheet") "https://docs.ai-thinker.com/en/Rd-03D_V2/index.html")
+				(field
+					(name "Description") "Sensor harness. Check plug orientation")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+5V")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "TX")
+					(type "output")
+				)
+				(pin
+					(num "4")
+					(name "RX")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "Thermite")
+			(part "R")
+			(description "0805 chip resistor, 1 percent")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint") "Thermite:R0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "0805 chip resistor, 1 percent")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Thermite")
+			(part "Reg")
+			(description "AP2112K-3.3TRG1 regulator for pull-ups")
+			(docs "https://www.diodes.com/assets/Datasheets/AP2112.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Reg")
+				(field
+					(name "Footprint") "Thermite:SOT23_5")
+				(field
+					(name "Datasheet") "https://www.diodes.com/assets/Datasheets/AP2112.pdf")
+				(field
+					(name "Description") "AP2112K-3.3TRG1 regulator for pull-ups")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "5")
+					(name "OUT")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "Thermite")
+			(part "StickPlus2")
+			(description "K016-P2 module with integral 200 mAh battery, charger, 5 V boost and Wi-Fi. Pin numbers refer to carrier pads.")
+			(docs "https://docs.m5stack.com/en/core/StickC-Plus2")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "StickPlus2")
+				(field
+					(name "Footprint") "Thermite:K016_P2_Harness")
+				(field
+					(name "Datasheet") "https://docs.m5stack.com/en/core/StickC-Plus2")
+				(field
+					(name "Description") "K016-P2 module with integral 200 mAh battery, charger, 5 V boost and Wi-Fi. Pin numbers refer to carrier pads.")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+5V_OUT")
+					(type "power_out")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_out")
+				)
+				(pin
+					(num "3")
+					(name "G32_RX")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "G33_TX")
+					(type "output")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Thermite")
+			(uri "${KIPRJMOD}/Thermite.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "/3V3")
+			(class "Default")
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "OUT_5")
+				(pintype "power_out")
+			)
+		)
+		(net
+			(code "2")
+			(name "/5V")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "+5V_OUT_1")
+				(pintype "power_out")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "+5V_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "IN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "EN_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "3")
+			(name "/GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_out")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "4")
+			(name "/IO32_RX")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "G32_RX_3")
+				(pintype "input")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/IO33_TX")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "G33_TX_4")
+				(pintype "output")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/RAD_RX")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "RX_4")
+				(pintype "input")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/RAD_TX")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "TX_3")
+				(pintype "output")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "unconnected-(U1-NC-Pad4)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "NC_4")
+				(pintype "no_connect")
+			)
+		)
+	)
+)

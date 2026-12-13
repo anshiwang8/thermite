@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "Thermite")(type "KiCad")(uri "${KIPRJMOD}/Thermite.pretty")(options "")(descr "Thermite interface")))

@@ -1,0 +1,21 @@
+Prototype board exports / KiCad 10.0.8
+ZIP compared to a separate export with zone checking from a clean copy of the KiCad project.
+Line endings and timestamps normalized. No geometric content removed.
+
+PASS  Thermite-B_Cu.gbr
+PASS  Thermite-B_Mask.gbr
+PASS  Thermite-B_Silkscreen.gbr
+PASS  Thermite-Edge_Cuts.gbr
+PASS  Thermite-F_Cu.gbr
+PASS  Thermite-F_Mask.gbr
+PASS  Thermite-F_Paste.gbr
+PASS  Thermite-F_Silkscreen.gbr
+PASS  Thermite-job.gbrjob
+PASS  Thermite-NPTH.drl
+PASS  Thermite-PTH.drl
+
+PASS  Board revision 5A, 2 copper layers, 1.6 mm nominal stack, 8 referenced Gerbers.
+PASS  Edge.Cuts centreline 26 x 46 mm with four corner arcs. Stroke 0.05 mm.
+PASS  20 plated drills plus four unplated 2.6 mm holes at 19 x 38 mm centres.
+PASS  Non-plated hole centres in chassis coordinates are X 45.5 and 64.5, Y 31 and 69 mm.
+Digital comparison only. Review manufacturer-specific rules, stack and drill tolerances before ordering.

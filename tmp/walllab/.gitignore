@@ -1,0 +1,11 @@
+/build/
+/deps/
+/docs/
+/pilot-models/
+/pilot-results/
+/freeze-check/
+/uwb.zip
+/static.zip
+/rebar.zip
+/*.png
+/*.log

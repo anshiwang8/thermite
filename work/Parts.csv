@@ -1,0 +1,19 @@
+Reference,Quantity,Item,Size or package,Notes
+PCB,1,Carrier 4A,38 x 30 mm,"FR-4, 2 layers, 1.6 mm finished, four 2.4 mm NPTH"
+J1,1,M5Stack StickC-Plus2 K016-P2,48 x 24 x 13.5 mm,Complete purchased controller with rechargeable battery and USB-C charging. J1 on PCB is its harness landing.
+W1,1,HY2.0-4P lead,4 flexible conductors,Use a matching M5Stack cable. Fit through right port before soldering. Verify by signal.
+J2,1,Ai-Thinker Rd-03D_V2,44 x 15 mm module,Includes matching lead. Confirm pinout and connector on the purchased sample. J2 on PCB is the lead landing.
+U1,1,Diodes AP2112K-3.3TRG1,SOT-25,3.3 V for UART pull-ups only
+D2,1,Nexperia PESD5V0S1BA,SOD323,Bidirectional ESD diode on 5 V
+C1,1,100 nF,0805,"X7R, 10 V minimum"
+C2,1,10 uF,1206,"X7R, 10 V minimum. Check effective capacitance under bias."
+C3 C4,2,1 uF,0805,"X7R, 10 V minimum. LDO input and output."
+C5,1,22 uF,1206,"X7R, 10 V minimum. Check effective capacitance under bias and verify startup inrush."
+R1 R2,2,47 ohm,0805,"1%, 0.125 W or higher. UART series resistors."
+R3 R4,2,10 kohm,0805,"1%, 0.125 W or higher. 3.3 V UART pull-ups."
+H1 H2 H3 H4,4,M2 x 5 machine screw,0.4 mm pitch,Carrier retention. Maximum 4 mm head diameter and 1.5 mm head height.
+Bolt A B,2,M2 x 4 socket head screw,0.4 mm pitch,Controller inserts. 3.8 mm head diameter and 2 mm head height. Verify usable depth and pitch before use.
+Plate hardware,4,Steel thumbtack with flat head,1.04 mm shank nominal,"Model assumes a 10.4 x 1 mm head and 7.94 mm under-head length. Check fit in coupon."
+Printed,1,Base + lid + wall plate + two keepers,Print folder,Optional tray and pin-fit coupon included on 3MF plate
+Service,1,USB-C data cable,For charge and flash,Disconnect the four-wire lead before service.
+

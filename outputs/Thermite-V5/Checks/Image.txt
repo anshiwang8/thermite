@@ -1,0 +1,7 @@
+PASS  Bootloader at 0x1000. 3 segments. Checksum 0x6B and SHA-256 valid.
+PASS  Application at 0x10000. 5 segments. Checksum 0x5C and SHA-256 valid.
+PASS  Partition table digest and bounds. Application uses 998256 of 1310720 bytes.
+PASS  Tested phone page is present byte for byte. No offline demo data selector in the image.
+PASS  All four sections match the compiler outputs and the framework boot_app0 image.
+SHA-256 23c6e4e62d157035cba11c7735a6e03ac0c7f6183cfc698dbc70d1565d75d1d5
+Image verification only. No controller was programmed.

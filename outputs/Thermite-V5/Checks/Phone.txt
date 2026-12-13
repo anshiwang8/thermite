@@ -1,0 +1,5 @@
+PASS  Exact firmware HTML + compiled decoder + synthetic HTTP. Vendor example, m/ft, X mirror and fit.
+PASS  Fresh zero slots, three slots with zero speed, filtering, UART fault, mode pending, ACK and timeout.
+PASS  Layout at 320/360/390/430/844/1280 px, portrait + landscape and overlapping near-origin tags.
+PASS  Frozen sequence, stalled fetch, disconnect, malformed payloads, history restore and recovery.
+PASS  Seven labelled offline examples, no device traffic, no external assets, no JS exceptions.

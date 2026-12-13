@@ -1,0 +1,41 @@
+PrusaSlicer 2.9.6 / 0.40 mm nozzle / 0.20 mm layer including first / 1.75 mm feedstock
+4 perimeters, 30% infill, 40 degree automatic supports, 0.20 mm contact gap, no skirt.
+Plate geometry checked on a 220 x 220 mm bed. Machine-specific output omitted.
+Measurements below are from generated extrusion paths, without a physical print.
+
+1-Fit-first
+Part        Z min    Z max   Layers    Nominal height     Support layers
+01         0.20     3.60       18          3.60                 0
+02         0.20     3.20       16          3.20                 0
+03         0.20     4.80       24          4.80                 0
+00         0.20     3.00       15          3.00                 0
+00A        0.20    24.80      124         24.80                58
+00B        0.20    22.40      112         22.40                11
+Extrusion XY limits, mm    [14.2, 9.2, 184.8, 65.8]
+filament used [cm3] = 15.49
+
+2-Housing
+Part        Z min    Z max   Layers    Nominal height     Support layers
+04         0.20    22.40      112         22.40                11
+05         0.20     6.40       32          6.40                 2
+Extrusion XY limits, mm    [7.023, 10.2, 132.977, 201.8]
+filament used [cm3] = 67.51
+
+3-Dock-and-tray
+Part        Z min    Z max   Layers    Nominal height     Support layers
+06         0.20    24.80      124         24.80                58
+07         0.20    12.60       63         12.60                 0
+Extrusion XY limits, mm    [11.2, 6.2, 142.7, 213.7]
+filament used [cm3] = 52.12
+
+4-Keeper-options
+Part        Z min    Z max   Layers    Nominal height     Support layers
+1p0        0.20     3.20       16          3.20                 0
+1p4        0.20     3.20       16          3.20                 0
+1p6        0.20     3.20       16          3.20                 0
+Extrusion XY limits, mm    [10.2, 10.2, 134.7, 53.6]
+filament used [cm3] = 4.91
+
+PASS. Deposited perimeters were found on every layer to nominal height for all parts,
+including the nominal keeper, all three variants and the two mating snap samples.
+Check the preview with your own material and printer profile before printing.

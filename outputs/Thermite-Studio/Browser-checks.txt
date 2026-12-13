@@ -1,0 +1,23 @@
+CAD instances and bounds (m), size (mm) [59,[-0.027999999999999994,1.2950000000000002,0],[0.098,1.393,0.028600000047683715],[126,98,28.6]]
+pair 2 in room  ·  2 slots | Flag · Matches scene | 1492.1 > 182.9 | +2.46 · Flag
+crowd 4 in room  ·  3 slots | Flag · Matches scene | 3652.0 > 182.9 | +3.47 · Flag
+standing 1 in room  ·  1 slot | Flag · Matches scene | 11172.0 > 182.9 | +4.66 · Flag
+rest 1 in room  ·  1 slot | No evidence · Miss | 51.3 ≤ 182.9 | -1.86 · No flag
+empty 0 in room  ·  0 slots | No evidence · Matches scene | 51.2 ≤ 182.9 | -1.69 · No flag
+false 0 in room  ·  0 slots | Flag · False alert | 738.9 > 182.9 | +1.29 · Flag
+Waves after placement, toggles, all paths, local interference map, frequency, material, fourth person, empty room, independent phone and repeatable seeking passed.
+CSV shape 402 49 including header. End status stale
+Passed Single/Multi, interrupted frame expiry, recovery, fresh zero and default reset.
+All 6 views, wall, markers, controls, orbit, notes, auto-stop, 8x passed.
+viewport 1920 1080 document width/height, phone free space, timeline bottom, toolbar height, phone width 1920 1080 52 1080 42 361
+viewport 1440 900 document width/height, phone free space, timeline bottom, toolbar height, phone width 1440 900 44 900 42 327
+viewport 1366 768 document width/height, phone free space, timeline bottom, toolbar height, phone width 1366 768 41 768 42 279
+viewport 1280 720 document width/height, phone free space, timeline bottom, toolbar height, phone width 1280 720 30 720 42 255
+viewport 1024 768 document width/height, phone free space, timeline bottom, toolbar height, phone width 1024 768 40 768 42 276
+viewport 900 760 document width/height, phone free space, timeline bottom, toolbar height, phone width 900 760 39 760 42 272
+viewport 780 960 document width/height, phone free space, timeline bottom, toolbar height, phone width 780 960 40 960 42 276
+viewport 768 1024 document width/height, phone free space, timeline bottom, toolbar height, phone width 768 1451 58 1451 37 298
+viewport 390 844 document width/height, phone free space, timeline bottom, toolbar height, phone width 390 1341 58 1341 37 298
+viewport 320 740 document width/height, phone free space, timeline bottom, toolbar height, phone width 320 1304 56 1304 75 280
+Launch from file with autoplay and no network passed.
+No page errors, external network requests or WebGL errors.

@@ -1,0 +1,16 @@
+Thermite V5 / millimetres / binary STL
+Positive volume and one watertight component per STL. Outward winding and first layer at zero.
+Triangles    Dimensions in mm          Volume mm3    Bed area mm2      Item
+    1156    18.00 x  18.00 x  3.00        841.28        319.33       00-Pin-fit-test
+      56    17.00 x  32.00 x 24.80       2752.26        544.00       00A-Tab
+     400    13.00 x  32.00 x 22.40       3195.82        416.00       00B-Receiver
+    2928    34.00 x  52.50 x  3.60       3119.73        957.07       01-Radar-tray
+    2860    32.90 x  43.80 x  3.20       1801.54        731.29       02-Radar-keeper
+    2308    42.00 x  56.50 x  4.80       5577.48       2258.72       03-Compute-sled
+    8552   118.00 x  92.00 x 22.40      59302.65      10800.83       04-Chassis
+    5256   118.00 x  92.00 x  6.40      24728.62       6973.23       05-Faceplate
+    3736   126.00 x  98.00 x 24.80      22382.40       6467.38       06-Snap-dock
+    3328   131.90 x 103.90 x 12.60      42085.05       8989.63       07-Bench-tray
+    2860    32.90 x  43.80 x  3.20       1804.33        731.29       02-Radar-keeper-1p0
+    2860    32.90 x  43.80 x  3.20       1798.75        731.29       02-Radar-keeper-1p4
+    2540    32.90 x  43.80 x  3.20       1795.96        731.29       02-Radar-keeper-1p6

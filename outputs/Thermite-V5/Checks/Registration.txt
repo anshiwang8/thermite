@@ -1,0 +1,32 @@
+Keeper registration / nominal dimensions in mm
+
+Four 4.8 diameter x 0.8 tall collars locate in 5.2 diameter x 1.2 deep pockets.
+Radial play 0.20. Depth allowance 0.40. Screw passage 2.6.
+Repeat the 475 radar offsets and rotations from Tolerance.txt for each of the four thicknesses.
+Also allow arbitrary rigid keeper movement consistent with four ideal, fully engaged, circular fits.
+No part distortion, eccentric bores, print deviation, cable load, tolerance of the components or board warp.
+
+At the four axes, displacement is bounded by radial play. The same holds throughout their convex hull.
+The norm of (rotation minus identity) is bounded by radial play divided by the half-diagonal of the axes.
+Outside the hull, add that factor times distance to the hull. Intersect the board with eroded contact
+regions to check that the keeper still bears on the board. Bound component gaps for each keeper region.
+All checks are planar projections with the corresponding height ranges. Rounding guard of 0.0001 mm.
+
+1.0 mm   Keeper-1p0
+  Guaranteed projected overlap within these assumptions, upper / left / right, mm2   2.429  0.318  0.318
+  Lower bound on rear gap, mm    0.202    Header tab 1
+1.2 mm   Radar-keeper
+  Guaranteed projected overlap within these assumptions, upper / left / right, mm2   2.430  0.318  0.318
+  Lower bound on rear gap, mm    0.202    Header tab -1
+1.4 mm   Keeper-1p4
+  Guaranteed projected overlap within these assumptions, upper / left / right, mm2   2.430  0.318  0.318
+  Lower bound on rear gap, mm    0.202    Header tab -1
+1.6 mm   Keeper-1p6
+  Guaranteed projected overlap within these assumptions, upper / left / right, mm2   2.430  0.318  0.318
+  Lower bound on rear gap, mm    0.202    Header tab 1
+
+PASS  Rear feature clearance lower bound 0.202 mm across all four keepers within the model.
+PASS  At least 0.318 mm2 projected support per contact within this model.
+PASS  Raised contact steps to tray edge gap lower bound 0.219 mm for stepped keepers.
+A small positive model gap does not guarantee a real clearance. Fit the two printed parts without the board first.
+Then check all contact points with the actual unpowered module. Stop for any rubbing, tilt or pressure on components.

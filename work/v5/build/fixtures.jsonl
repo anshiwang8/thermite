@@ -1,0 +1,11 @@
+{"ok":false,"age":4294967295,"mv":3890,"seq":0,"frame":0,"status":"waiting","mode":"unknown","cmd":"none","bad":0,"rejected":0,"errors":0,"ttl":1000,"targets":[],"cell":[]}
+{"ok":true,"age":22,"mv":3890,"seq":1,"frame":1,"status":"live","mode":"unknown","cmd":"none","bad":0,"rejected":0,"errors":0,"ttl":1000,"targets":[[1,-782,1713,-16]],"cell":[330]}
+{"ok":false,"age":1000,"mv":3890,"seq":1,"frame":1,"status":"stale","mode":"unknown","cmd":"none","bad":0,"rejected":0,"errors":0,"ttl":1000,"targets":[],"cell":[]}
+{"ok":true,"age":20,"mv":3890,"seq":2,"frame":2,"status":"live","mode":"unknown","cmd":"none","bad":0,"rejected":0,"errors":0,"ttl":1000,"targets":[[1,-782,1713,-16],[2,1780,3200,0],[3,-2140,4710,21]],"cell":[330,330,330]}
+{"ok":true,"age":10,"mv":3890,"seq":4,"frame":4,"status":"live","mode":"unknown","cmd":"none","bad":0,"rejected":0,"errors":0,"ttl":1000,"targets":[],"cell":[]}
+{"ok":false,"age":115,"mv":3890,"seq":5,"frame":5,"status":"range","mode":"unknown","cmd":"none","bad":0,"rejected":1,"errors":0,"ttl":1000,"targets":[],"cell":[]}
+{"ok":false,"age":10,"mv":3890,"seq":6,"frame":6,"status":"framing","mode":"unknown","cmd":"none","bad":1,"rejected":5,"errors":0,"ttl":1000,"targets":[],"cell":[]}
+{"ok":false,"age":50,"mv":3890,"seq":7,"frame":7,"status":"uart","mode":"unknown","cmd":"none","bad":2,"rejected":5,"errors":1,"ttl":1000,"targets":[],"cell":[]}
+{"ok":false,"age":25,"mv":3890,"seq":1,"frame":1,"status":"changing","mode":"unknown","cmd":"pending","bad":0,"rejected":0,"errors":0,"ttl":1000,"targets":[],"cell":[]}
+{"ok":true,"age":3,"mv":3890,"seq":2,"frame":2,"status":"live","mode":"multi","cmd":"ack","bad":0,"rejected":0,"errors":0,"ttl":1000,"targets":[[1,-782,1713,-16]],"cell":[330]}
+{"ok":true,"age":10,"mv":3890,"seq":2,"frame":2,"status":"live","mode":"unknown","cmd":"timeout","bad":0,"rejected":0,"errors":0,"ttl":1000,"targets":[[1,-782,1713,-16]],"cell":[330]}

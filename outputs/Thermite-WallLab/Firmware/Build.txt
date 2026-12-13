@@ -1,0 +1,17 @@
+Processing thermite (platform: espressif32@6.10.0; board: m5stick-c; framework: arduino)
+PLATFORM: Espressif 32 (6.10.0) > M5Stick-C
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+|-- M5Unified @ 0.2.7
+|-- M5GFX @ 0.3.1
+|-- WebServer @ 2.0.0
+|-- WiFi @ 2.0.0
+RAM:   [==        ]  15.1% (used 49368 bytes from 327680 bytes)
+Flash: [========  ]  77.7% (used 1018629 bytes from 1310720 bytes)
+Successfully created esp32 image.
+========================= [SUCCESS] Took 9.27 seconds =========================
+Merged 0x0 image for K016-P2. SHA-256
+7D543F89D87FB295373A300384D3B6224575792E93A3DC122B9FB2122975F748
+Checksum: 3c (valid)
+Validation Hash: ff4c2495a6122f8a336db57631d1f39034fd531469915fe3e2d7dde9caa045d2 (valid)

@@ -1,0 +1,4 @@
+PASS  Eight local 3D views in headless Chrome with WebGL 2 software rendering.
+PASS  Nonempty distinct renderings, camera, zoom, panning, component filters, slider and 26 mm service lift.
+PASS  Layouts at 320, 390, 740, 850, 1100 and 1360 px. All eight static fallbacks loaded with WebGL disabled.
+PASS  No external HTTP requests. Desktop simulation only.

@@ -1,0 +1,14 @@
+Netlist verification against the intended connections
+KiCad schematic export, revision 4A
+
+/5V                               J1.1 J2.1 C1.1 C2.1 C3.1 D2.1 U1.1 U1.3 C5.1
+/GND                              J1.2 J2.2 C5.2 D2.2 C1.2 C2.2 C3.2 C4.2 U1.2
+/3V3                              U1.5 C4.1 R3.1 R4.1
+/RAD_TX                           J2.3 R1.2 R3.2
+/RAD_RX                           J2.4 R2.2 R4.2
+/IO33_TX                          J1.4 R2.1
+/IO32_RX                          J1.3 R1.1
+unconnected-(U1-NC-Pad4)          U1.4
+
+PASS. All eight nets, including the unused NC pin, match the intended connections.
+This comparison checks connectivity only.

@@ -1,0 +1,16 @@
+# Keep each release byte-for-byte identical to its SHA-256 inventory.
+* text=auto eol=lf
+outputs/** -text
+output/** -text
+*.bin binary
+*.3mf binary
+*.ipt binary
+*.iam binary
+*.stl binary
+*.glb binary
+*.npz binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.pdf binary

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Thermite V5 • Service model</title>
+<style>
+:root{color-scheme:light;--ink:#15343c;--teal:#126e68;--bg:#f3f6f3;--line:#cfdbd8;--sub:#4c676c;--accent:#a9e6cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,nav,.flex,.tools,.choices,.detail,.opt,.slider>label,footer,.wordmark,.feature{display:flex;align-items:center}
+header,nav,.opt,.slider>label,footer{justify-content:space-between}
+header{padding:19px clamp(18px,3vw,55px);background:#0f3037;color:#f6fcfa;gap:12px;flex-wrap:wrap}
+.wordmark{font-weight:750;letter-spacing:.13em;gap:12px;font-size:17px}
+.wordmark svg{width:34px;height:34px}
+.wordmark span{padding-left:12px;border-left:1px solid #567273;color:var(--accent);font-weight:500}
+header p{font-size:14px;color:#c0d9d6;letter-spacing:.02em}
+p,h1,h2{margin:0}
+main{margin:0 auto;width:min(100%,1710px);padding:clamp(16px,2.5vw,45px);display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(16px,3vw,54px)}
+button,input,select{font:inherit;color:inherit;touch-action:manipulation}
+button,select{display:flex;justify-content:center;align-items:center;gap:9px;background:transparent;border:1px solid transparent;padding:8px 13px;min-height:42px;font-size:14px;font-weight:600;border-radius:9px;cursor:pointer}
+button:hover{background:#e0eae5}
+button:active{transform:translateY(.5px)}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #e89b25;outline-offset:3px}
+button:disabled,input:disabled{cursor:default;opacity:.45}
+nav{gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.choices,.tools{gap:3px;background:#e5ede9;border-radius:12px;padding:3px}
+.tools button{min-width:39px;padding-inline:10px}
+#minus,#plus{font:500 23px/1 "Segoe UI",sans-serif}
+small,.mono{font:600 12px/1.4 "Cascadia Mono",Consolas,monospace;letter-spacing:.07em;color:var(--teal)}
+.stage{isolation:isolate;position:relative;height:clamp(420px,61vh,850px);min-width:0;border-radius:19px;overflow:hidden;background:radial-gradient(#fcfdfb, #eef2ef);border:1px solid var(--line)}
+canvas,#alt{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;touch-action:none}
+canvas{cursor:grab;outline-offset:-6px!important}
+canvas:active{cursor:grabbing}
+#alt{padding:18px}
+.stage .mono{position:absolute;left:15px;bottom:12px;padding:5px 9px;background:#f6faf6d9;color:var(--sub);border-radius:5px;pointer-events:none}
+.opt{color:var(--sub);font-size:14px;flex-wrap:wrap;gap:10px;margin:15px 0 25px}
+.opt label{display:inline-flex;align-items:center;gap:7px;min-height:32px}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--teal)}
+input[type=range]{width:100%;accent-color:var(--teal);margin:11px 0 0;height:22px}
+.slider label{font-size:14px;font-weight:600}
+.slider{padding:18px 0;border-top:1px solid var(--line)}
+.slider output{color:var(--teal)}
+#scale-note{color:var(--sub);font-size:14px;margin-top:8px;min-height:1.5em}
+aside{min-width:0}
+aside>small{display:block;margin:8px 0 12px}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.038em;font-weight:650;margin-bottom:14px}
+#select{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:18px 0 21px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#select button{text-align:left;justify-content:flex-start;border-color:var(--line);padding:11px 13px;gap:8px}
+#select button[aria-pressed=true]{border-color:var(--ink)}
+#select button span{font:500 12px/1 Consolas,monospace;color:var(--teal)}
+#select button[aria-pressed=true] span{color:var(--accent)}
+#mobile{display:none}
+.detail{align-items:flex-start;flex-direction:column;gap:9px;margin:19px 0 24px}
+.detail p{font-size:16px;color:var(--sub);line-height:1.52}
+.detail strong{font-weight:650;font-size:19px;font-variant-numeric:tabular-nums}
+.feature{gap:11px;border-top:1px solid var(--line);font-size:14px;padding:13px 0}
+.key{width:14px;height:14px;flex-shrink:0;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px #0000001a}
+.feature span:last-child{font-weight:600}
+footer{padding:19px clamp(17px,3vw,55px);border-top:1px solid var(--line);gap:12px;font-size:13px;color:var(--sub);flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:1080px){main{grid-template-columns:minmax(0,1fr) 300px}#select button{padding:9px;font-size:13px}h1{font-size:28px}.stage{height:clamp(330px,54vw,670px)}}
+@media(max-width:830px){main{display:flex;flex-direction:column;gap:4px;padding-top:12px}.stage{height:clamp(285px,75vw,540px)}#select,aside>small,aside h1,header p{display:none}header{padding:13px 17px}.wordmark{font-size:14px}.wordmark svg{width:29px;height:29px}#mobile{display:block;width:100%;min-height:44px;border-color:#b5c9c3;font-size:16px;background:#fff;margin-bottom:10px}nav{gap:5px}.choices,.tools{gap:0;padding:2px}nav button,.tools button{min-height:40px;padding:7px 9px;font-size:14px}.opt{margin:10px 0 14px}.slider{padding:12px 0}#scale-note,.opt{font-size:13px}.detail{margin:10px 0 18px;border-top:1px solid var(--line);padding-top:16px}#hint{display:none}.detail p{font-size:15px}}
+@media(max-width:540px){.stage .mono{display:none}}@media(max-width:430px){main{padding:11px 12px}.tools button,nav button{padding:6px 8px;min-height:38px;font-size:13px}.tools button{min-width:32px}.stage .mono{font-size:10px;bottom:5px;left:5px}.opt{gap:7px}.opt label{font-size:13px}}
+@media(max-width:354px){nav button,.tools button{padding-inline:6px;font-size:12px}.tools button{min-width:26px}.opt{gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="wordmark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#a9e6cb"/><path d="M6 8h20l-2 4H8zm4 7h12l-6 11z" fill="#0b2125"/></svg>THERMITE<span>V5</span></div><p>Assembly and service model &nbsp; / &nbsp; 12 December 2026</p></header>
+<main>
+<section aria-label="Interactive CAD assembly">
+<select id="mobile" aria-label="Select service view"></select>
+<nav aria-label="View controls">
+<div class="choices" id="camera"><button data-dir="iso">3D</button><button data-dir="front">Front</button><button data-dir="wall">Wall face</button></div>
+<div class="tools" id="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div>
+</nav>
+<div class="stage">
+<img id="alt" src="@open@" alt="Inside the Thermite prototype">
+<canvas tabindex="0" aria-label="3D assembly. Drag or use the arrow keys to rotate. Hold shift to pan. Use plus or minus to zoom and 0 to fit."></canvas>
+<div class="mono" id="stage-label">INSIDE THE CASE</div>
+</div>
+<div class="opt">
+<label><input type="checkbox" id="cover">Cover</label>
+<label><input type="checkbox" id="cables" checked>Leads</label>
+<label><input type="checkbox" id="screws" checked>Fasteners</label>
+<span id="hint">Drag to orbit · Shift-drag to pan · scroll to zoom</span>
+</div>
+<div class="slider"><label for="split"><span id="slider-label">Separate layers</span><output id="percent">0%</output></label>
+<input type="range" min="0" max="100" step="1" value="0" id="split">
+<p id="scale-note"></p></div>
+</section>
+<aside>
+<small>SELECT A VIEW</small>
+<h1>Service model</h1>
+<div id="select" role="group" aria-label="Service view"></div>
+<div class="detail" aria-live="polite"><small id="kicker"></small><strong id="measure"></strong><p id="detail"></p></div>
+<div id="legend"></div>
+</aside>
+</main>
+<footer><span>Fit reference only. Inspect actual parts before assembly. Switch off and unplug before service.</span><span id="source">Inventor and KiCad geometry · millimetres</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:false,preserveDrawingBuffer:true});
+const data=@CATALOG@;
+const bin="@MESH@";

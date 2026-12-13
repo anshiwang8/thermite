@@ -1,0 +1,15 @@
+{
+  "release": 2,
+  "use": "Offline research. No V4 or site calibration.",
+  "training": {
+    "human": "82 odd-numbered UWB participant or control sessions, 40 s each",
+    "box": "10 empty and 25 placed records from StaticSense training only",
+    "synthetic": "48 independent synthetic empty takes, seed 61001"
+  },
+  "sha256": {
+    "box-empty.npz": "b174393a7f9d2857643223c7a5e69690ce90b94fdaf3a2e9d177770826b50290",
+    "box-examples.npz": "df0b0e87d5542015b085c5df2cada350b5bf66ac24b5eea069719220ae2202a7",
+    "human.json": "1641b0bbbbd76c31e75b88eaa265022c1137dba3776e061103d1d1e918d0c9a9",
+    "synthetic.npz": "410b697e3305e5fe5944e2decdf35b6ca17f4992d2128c58f4d73ab8d8ee3381"
+  }
+}

@@ -1,0 +1,22 @@
+StickC-Plus2 and sled / mm
+
+Assume the reference 24 x 48 x 13.5 controller, round 2.6 mm clearance bores and concentric 2.0 mm bolts.
+Use a 24 x 48 prism including its square outer corners. The actual back and rounded corners remove material.
+Controller offsets are relative to the midpoint of the two inserts. These are test cases for careful centring,
+not manufacturing tolerances. The cover may move within the four 3.6 mm holes on 3.0 mm screws. Leads disconnected.
+
+2,873 poses. 13 x 13 translations from -0.15 to +0.15 mm and 17 rotations from -0.40 to +0.40 degrees.
+PASS  Largest displacement at either insert 0.255 mm within 0.30 mm radial screw clearance.
+PASS  Smallest guide gap 0.263 mm over the sampled controller placements. Nominal 0.650 mm.
+
+Project all chassis features above the mounting plane and the whole installed faceplate into XY.
+Bound any rigid shift of the sled within its four ideal mounting holes using the same convex-hull
+argument as the keeper study. Check the vertical removal column continuously by projection.
+PASS  Nominal sled clearance to upper corner post 1.043 mm, to the service opening 1.400 mm.
+PASS  Allow 0.351 mm sled motion and 0.353 mm bezel motion. Calculated removal gap 0.692 mm minimum.
+PASS  Controller clearance in that column at least 4.111 mm, including both modeled shifts.
+PASS  HY2.0 plug, including a 6 mm withdrawal. Enlarged case gauge X 83.91 to 98.09 mm.
+PASS  USB-C 16 x 8 plug, W1 removed. Enlarged case gauge X 81.60 to 100.40 mm.
+
+No print shrinkage or error, plug variation, tilt out of plane, cable stiffness, movement of the
+operator or forces are included. Use the supplied sled and a real plug for an unpowered fit check before assembly.

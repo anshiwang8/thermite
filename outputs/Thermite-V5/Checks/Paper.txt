@@ -1,0 +1,26 @@
+Full-size paper fit sheet / exported vector coordinates, mm
+Letter page, 215.9 x 279.4, at 100%. Checked line centres with a 0.002 mm file tolerance.
+
+PASS  Horizontal ruler                100.00 x   0.00
+PASS  Vertical ruler                    0.00 x  50.00
+PASS  Dock                            126.00 x  98.00
+PASS  Chassis                         118.00 x  92.00
+PASS  Tray                             34.00 x  52.50
+PASS  Sled                             42.00 x  56.50
+PASS  Radar                            15.00 x  44.00
+PASS  Carrier                          26.00 x  46.00
+PASS  Controller                       24.00 x  48.00
+PASS  Radar plug                       10.20 x   5.20
+PASS  Controller plug                  12.00 x   6.80
+PASS  Rear view controller             24.00 x  48.00
+PASS  Hole at (71, 81.5)                2.60 x   2.60
+PASS  Hole at (71, 119.5)               2.60 x   2.60
+PASS  Hole at (90, 81.5)                2.60 x   2.60
+PASS  Hole at (90, 119.5)               2.60 x   2.60
+PASS  Hole at (108.5, 115.1)            2.60 x   2.60
+PASS  Hole at (124.5, 115.1)            2.60 x   2.60
+PASS  Hole at (97.5, 213.8)             2.60 x   2.60
+PASS  Hole at (113.5, 213.8)            2.60 x   2.60
+
+PASS  The carrier pattern is 19 x 38. Controller inserts are 16 apart and 9.4 from the port edge.
+The PDF dimensions do not verify a printer. Check both scales on the printed copy before comparison.

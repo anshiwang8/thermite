@@ -1,0 +1,582 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermite | Through-wall experiments</title>
+<style>
+:root{color-scheme:light;--ink:#122f38;--teal:#00675f;--line:#ccd9d8;--paper:#fafbf8}
+*{box-sizing:border-box}body{font:17px/1.6 "Segoe UI",system-ui,sans-serif;margin:0;background:var(--paper);color:var(--ink)}
+main,nav{width:min(940px,92%);margin:auto}nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:16px 0}
+nav a{text-decoration:none;color:var(--ink);font-weight:600}nav b{letter-spacing:.1em;margin-right:auto;font:700 14px Consolas,monospace}
+header{position:sticky;top:0;z-index:1;background:#fafbf8f7;box-shadow:0 1px 0 var(--line);font-size:15px}
+article{padding:40px 0 60px;border-bottom:2px solid var(--ink)}
+article::before{font:600 14px Consolas,monospace;letter-spacing:.15em;color:var(--teal)}
+#start::before{content:"01   /   BENCH GUIDE"}#one-side::before{content:"02   /   RAW RADAR"}#evidence::before{content:"03   /   EVIDENCE"}
+h1,h2,h3{line-height:1.16;letter-spacing:-.028em;text-wrap:balance}h1{font-size:clamp(32px,5.1vw,58px);margin:12px 0 20px}
+h2{font-size:clamp(24px,3.6vw,33px);margin:46px 0 14px}h3{margin:28px 0 10px}
+a{color:var(--teal);text-underline-offset:3px}a:hover{color:#ab4a16}p,li{max-width:82ch}p{margin:0 0 18px}
+li{padding:5px 0 5px 6px}li::marker{color:var(--teal);font-weight:bold}ol,ul{padding-left:22px}
+code{font: .91em/1.5 Consolas,monospace;background:#e8efeb;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}
+pre{background:var(--ink);color:#effcf4;border-radius:9px;overflow-x:auto;padding:16px 20px;font-size:15px}
+pre code{padding:0;background:none}.scroll{overflow:auto;margin:22px 0}table{width:100%;font-size:16px;border-collapse:collapse}
+th,td{text-align:left;padding:12px 14px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#dcebe6}td{background:white}tbody tr:nth-child(even) td{background:#f0f4f0}td:first-child{min-width:140px;font-weight:600}td:last-child{min-width:135px}
+[id]{scroll-margin-top:85px}.instrument{padding:22px 26px;background:#12333e;border-radius:12px;color:white;margin:22px 0 28px}
+.instrument p{font-size:15px;margin:8px 0;color:#d3e6e7}.instrument b{color:#a6eada;font:600 14px Consolas,monospace;letter-spacing:.09em}
+.metrics{display:flex;gap:12px 42px;flex-wrap:wrap;margin:13px 0}.metrics span{display:block;font-size:14px;color:#d3e6e7}
+output{font-size:clamp(24px,4vw,36px);font-weight:600;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#ffbd74;cursor:pointer}
+button{cursor:pointer;background:transparent;color:#ffca90;border:1px solid #729094;padding:6px 12px;border-radius:6px;font-size:14px}
+@media(max-width:660px){body{font-size:16px}table{font-size:14px}td,th{padding:10px}td:first-child{min-width:90px}nav{gap:12px;font-size:13px;padding:11px 0}nav b{display:none}.instrument{padding:16px}article{padding:28px 0}}
+@media print{body{font:10pt/1.4 sans-serif}header,button,input{display:none}main{width:100%}article{break-before:page;border:none}article:first-child{break-before:avoid}table,pre{font-size:9pt}pre{white-space:pre-wrap;color:#123}h1{font-size:24pt}h2{font-size:16pt;break-after:avoid}tr,.instrument{break-inside:avoid}.instrument,.instrument *{color:#123!important}}
+</style></head><body><header><nav><b>THERMITE &nbsp; / &nbsp; V4</b><a href="#start">Start here</a><a href="#one-side">One-sided radar</a><a href="#evidence">Research</a><a href="#physical-trials">Trial plan</a></nav></header><main><article id="start"><h1 id="thermite-wall-lab">Thermite Wall Lab</h1>
+<p><strong>Waiting for hardware?</strong> Open the <a href="Practice.html">offline lab</a> to compare 20 to 60 second measurements, test the Wi-Fi rule and inspect 16 simulated radar conditions. It runs locally in a browser. <a href="#verified">Read the software test report</a> for the frozen models and their limitations.</p>
+<p><strong>Test motion with the existing radar first.</strong> For an object that stays still, use a radar with raw echo output if you can work from only one side. The lower-cost alternative uses the Wi-Fi radio already in V4 with a stationary laptop across the partition.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Equipment</th>
+<th>What a positive means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detect movement</td>
+<td>Original V4 and <code>radar</code></td>
+<td>A persistent track in a forward gate. The sensor cannot determine which side of the partition produced it.</td>
+</tr>
+<tr>
+<td>Detect an object left in place</td>
+<td>Optional StickC-Plus2 firmware and <code>Start.cmd</code></td>
+<td>The fixed Wi-Fi path resembles its state with the object present. Both endpoints must stay still.</td>
+</tr>
+<tr>
+<td>Test a stationary object from one side</td>
+<td><a href="#one-side">Raw radar guide</a></td>
+<td>A persistent echo change from a previous measurement at the same mount.</td>
+</tr>
+<tr>
+<td>Inspect a scene without an earlier baseline</td>
+<td><a href="#no-previous-baseline">Lateral scan</a></td>
+<td>Reflectivity varies across positions. A stud can do that too.</td>
+</tr>
+<tr>
+<td>Review the evidence without hardware</td>
+<td><a href="#evidence">Research and results</a> and <a href="Rebar.html">measured scan example</a></td>
+<td>Public measurements and separate simulations. No physical Thermite detection test has been run.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use only in a controlled space with permission from everyone affected. No result can clear a room, identify a person or certify life signs. Read <a href="#radio-use">radio use</a> before selecting equipment.</p>
+<h2 id="laptop-setup">Laptop setup</h2>
+<p>Open PowerShell in this folder. This workspace already has Python with NumPy. Run the tests before disconnecting from the internet.</p>
+<pre><code class="language-powershell">$py = &quot;$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe&quot;
+&amp; $py -B -m unittest -v
+</code></pre>
+<p>On a different Windows machine with Python 3.11 and its launcher, use a local environment.</p>
+<pre><code class="language-powershell">py -3.11 -m venv .venv
+$py = &quot;.\.venv\Scripts\python.exe&quot;
+&amp; $py -m pip install -r requirements.txt
+&amp; $py -B -m unittest -v
+</code></pre>
+<p>The <a href="Tests.txt">20 tests</a> use generated inputs and saved models and features. No controller, transmitters or network are needed. Run <code>&amp; $py frozen.py</code> for a simulated placement and removal or <code>&amp; $py qualify.py</code> to repeat the stress tests. In the following examples, use a new output name per trial.</p>
+<h2 id="first-test-with-the-existing-radar">First test with the existing radar</h2>
+<p>Follow the original <a href="../Thermite-V4/Readme.md">V4 instructions</a> for wiring, supply checks and firmware. The laptop uses the current local <code>/state</code> endpoint with no firmware change. Connect it to <strong>Thermite-XXXX</strong> in place of the phone. Accept the local connection without internet. Each command gives 15 seconds to settle before recording 20 seconds. Set up each named condition before running its command.</p>
+<pre><code class="language-powershell">&amp; $py walllab.py radar trials/open-walk-01.json
+&amp; $py walllab.py radar trials/wall-empty-01.json
+&amp; $py walllab.py radar trials/wall-far-walk-01.json
+&amp; $py walllab.py radar trials/wall-near-walk-01.json
+</code></pre>
+<p>Start with 1 m and 2 m from the sensor along its normal. The default Y gate is 0.5–3.5 m in reported coordinates. Set <code>--low</code> and <code>--high</code> in millimetres to change it. Keep other people clear during trials. Test both orientations, starting with the 44 mm dimension vertical as drawn by Ai-Thinker. Support the assembly on a fixture. The <a href="#physical-trials">physical trial plan</a> tests leakage around the wall and rear sensitivity.</p>
+<p><strong>TRACK</strong> requires a report in at least half the polls in three of four successive half-second windows. A speed of zero is allowed. The result file contains window votes and a fraction, with no coordinate history. <strong>NO_EVIDENCE</strong> means the rule did not fire. Missing or stale data can invalidate a trial. Lab firmware supplies a frame timestamp to screen repeated reports. Original V4 polls can repeat a frame, so count trials as the units of evidence.</p>
+<h2 id="stationary-objects-with-the-stick-and-laptop">Stationary objects with the Stick and laptop</h2>
+<p>The optional Lab image is for the <strong>M5Stack StickC-Plus2 K016-P2</strong>. It retains the V4 phone map and adds <code>/csi</code> for the laptop. This test works independently of the radar and can be attempted with the harness unplugged. Use one hardware configuration throughout.</p>
+<ol>
+<li>Back up the controller. Disconnect the four-wire harness before connecting USB-C. Installing firmware replaces the running program. The V4 source and image remain separate. See <a href="https://docs.m5stack.com/en/core/StickC-Plus2">M5Stack's controls</a>.</li>
+<li>Open <a href="Firmware/platformio.ini">Firmware</a> in PlatformIO and choose Upload for the actual controller port. Alternatively use the <a href="Firmware/WallLab-K016-P2.bin">combined binary</a> at offset <strong>0x0</strong> with esptool 4.5.1. It contains the bootloader, partition table and application. Check <a href="Firmware/Build.txt">the hash</a>. No controller was flashed here.</li>
+</ol>
+<p>For a source build from this workspace use the following commands. Substitute the correct port for COM7 before uploading.</p>
+<pre><code class="language-powershell">$env:PLATFORMIO_CORE_DIR = (Resolve-Path ..\..\work\pio).Path
+&amp; ..\..\work\venv\Scripts\pio.exe run -d Firmware
+&amp; ..\..\work\venv\Scripts\pio.exe run -d Firmware -t upload --upload-port COM7
+</code></pre>
+<ol start="3">
+<li>Disconnect USB for battery operation. Hold C over two seconds to boot. Join the displayed <strong>T-Lab-XXXX</strong> network on the laptop. Button A restores the credentials. Use only one client and close the phone page. Keep the password private. HTTP is local and unencrypted.</li>
+<li>Fix the Stick on one side of the wall and the laptop on the other. Lock the laptop lid angle. Start with a large metal baking sheet on a nonmetal stand between wall and laptop, at least 0.5 m from either radio. Leave the stand in both conditions. Keep doors, fans and people unchanged. Success with metal will not imply sensitivity to small plastic items.</li>
+<li>Run <code>&amp; $py walllab.py csi pilot.npz</code>. This requires fresh 2.4 GHz 802.11g/n channel samples. If invalid, check the connection, firmware, single-client limit and link stability. The ESP32 radio path still requires a hardware trial.</li>
+<li>Double-click <strong>Start.cmd</strong> or run <code>&amp; $py session.py first-wall</code>. Use a fresh folder. Allow about 24 minutes plus handling. Follow 40 prompts. Walk the same path on empty and placed trials. Press Enter and leave the measurement area before recording. The first 20 takes train and calibrate. The models then freeze for 10 new empty and 10 new placed trials. Results appear at the end. If interrupted, files remain. Begin a new session after a geometry change.</li>
+<li>In <code>summary.json</code> and <code>trials.csv</code>, the placed group's <strong>joint_flags</strong> are hits. The empty group's are false alerts. Count unstable and mixed outcomes separately. Leave the object untouched for 10 minutes, then repeat without retraining.</li>
+</ol>
+<pre><code class="language-powershell">&amp; $py walllab.py csi after-ten-minutes.npz
+&amp; $py walllab.py check first-wall/scene.npz after-ten-minutes.npz --examples first-wall/examples.npz
+</code></pre>
+<p>The laptop saves relative time, radio strength, signed channel values and features locally. It logs no password, hardware address or packet contents. The phone view continues to show only radar tracks. See <a href="#one-side">the one-sided alternative</a> and <a href="#evidence">limitations of the learned models</a>.</p></article><article id="verified"><h1 id="software-test-report">Software test report</h1>
+<p><strong>12 December 2026 · Offline evaluation</strong><br />
+Open the <a href="Practice.html">interactive lab</a> to explore the results. The controls change a local copy of the scores. They leave the saved models unchanged.</p>
+<p><strong>Decision for Thermite</strong><br />
+Use the stock V4 for controlled movement trials first. It exports tracks. The raw signals that these models consume are unavailable through that interface. Even a valid track at zero reported speed does not establish that the sensor can discover an object that has never moved. No physical Thermite sensor, wall or radio link was tested.</p>
+<h2 id="people-in-public-radar-recordings">People in public radar recordings</h2>
+<p>The <a href="https://zenodo.org/records/10779256">West Attica measurements</a> used an X4M200 ultra-wideband radar. A person staying in one position can still produce small fluctuations. An inert object can remain entirely static. The two tests use different signals.</p>
+<p>After discarding five seconds, I scored 40 seconds at 17 Hz from each original file. I excluded overlapping copies. I trained on 82 recordings with odd participant or control session numbers and evaluated on 61 even-numbered recordings. A peak rule compares low-frequency energy to a noise estimate. A second model uses class-balanced logistic regression with regularization on three standardized log features. Both were frozen before scoring the evaluation recordings in this run.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Evaluation</th>
+<th style="text-align: right;">Occupied flagged</th>
+<th style="text-align: right;">Empty flagged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peak rule, 40 seconds</td>
+<td style="text-align: right;">47 / 49</td>
+<td style="text-align: right;">2 / 12</td>
+</tr>
+<tr>
+<td>Logistic model, 40 seconds</td>
+<td style="text-align: right;">43 / 49</td>
+<td style="text-align: right;">2 / 12</td>
+</tr>
+<tr>
+<td>Peak rule trained only on standing setup, tested on lying setup</td>
+<td style="text-align: right;">11 / 21</td>
+<td style="text-align: right;">0 / 5</td>
+</tr>
+<tr>
+<td>Peak rule trained only on lying setup, tested on standing setup</td>
+<td style="text-align: right;">28 / 28</td>
+<td style="text-align: right;">2 / 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>I kept the peak rule as the reference. In a separate check, leaving out each development group in turn gave 60/70 occupied and 1/12 empty flags for the peak rule, versus 58/70 and 0/12 for logistic regression. Posture, wall and setup vary together. These counts describe recordings, some from the same people. The data have been explored repeatedly, so selection and timing comparisons need independent confirmation. Twelve empty recordings provide very little information about rare false alerts.</p>
+<h2 id="objects-left-in-place">Objects left in place</h2>
+<p>In the <a href="https://github.com/SulavGaire/StaticSense">StaticSense sample</a>, Wi-Fi antennas were in a shielded enclosure without a wall. I trained the empty-scene model and nearest-neighbor classifier using 10 empty and 25 placed recordings. On the separate test set, the change rule flagged 19/25 placed and 7/10 empty trials. Requiring both models to agree reduced those counts to 16/25 and 5/10. This false-alert rate is too high for dependable use. The Lab firmware needs new references for each fixed setup.</p>
+<p>The raw radar simulation uses 48 generated empty references for fitting and calibration. The evaluation uses ten other random seeds, each with 50 trials per condition. The 16 conditions share random inputs for paired comparisons. The 8,000 runs are software stress tests. Echo amplitudes have no calibrated relationship to real object size, material or distance.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Simulated condition</th>
+<th style="text-align: right;">Change</th>
+<th style="text-align: right;">Inconclusive</th>
+<th style="text-align: right;">No evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unchanged</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">491</td>
+</tr>
+<tr>
+<td>Strong fixed echo</td>
+<td style="text-align: right;">488</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Weak fixed echo</td>
+<td style="text-align: right;">276</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">224</td>
+</tr>
+<tr>
+<td>Weak echo close to the wall return</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">491</td>
+</tr>
+<tr>
+<td>Brief echo</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">441</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr>
+<td>Severe drift, both directions, empty</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Severe drift, both directions, strong fixed echo</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">956</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Drift was the worst false-alarm source.</strong> Without the drift check, 995 of 1,000 severely drifting empty trials triggered an alert. The new check compares broad changes against drift observed during calibration. It requested a fresh baseline in all 1,000. With a strong echo present during the same severe drift, it also declined to decide 956 times. A recheck requires a known empty reference. Never recalibrate on an unknown scene and assume it is empty. The earlier synthetic study in <a href="#evidence">Research</a> is preserved as the unguarded comparison.</p>
+<h2 id="reproduce-the-checks">Reproduce the checks</h2>
+<p>Use <a href="#laptop-setup">Laptop setup</a> first. These commands require Python 3.11 or later and NumPy. No network or hardware is needed.</p>
+<pre><code class="language-powershell">&amp; $py -B frozen.py
+&amp; $py -B -m unittest -v
+&amp; $py -B qualify.py --out local-check
+</code></pre>
+<p>The first command checks <a href="frozen_models/manifest.json">model hashes</a> and runs a synthetic empty, fixed, removed and temporary sequence. The last uses packaged radar features, repeats the simulations and writes metrics and per-seed counts. It refits comparison models in memory only. It skips the Wi-Fi archive replay unless supplied with original files.</p>
+<p>For full reproduction, use the archive names and links in <a href="#evidence">Research</a>. The following data path is for the original workspace. The portable package omits the three public archives. Training refuses to overwrite an existing model directory.</p>
+<pre><code class="language-powershell">$data = (Resolve-Path ../../tmp/walllab).Path
+&amp; $py -B qualify.py --data $data --out full-check
+&amp; $py -B train_offline.py $data new-models
+</code></pre>
+<p>Full evaluation checks all 143 single-file predictions against batch inference and recomputes the Wi-Fi results. To score one original X4M200 CSV use <code>&amp; $py -B frozen.py --session recording.csv</code>. The input must have the original distance header and at least 45 seconds sampled at 17 Hz. Sampling rate is assumed from the source. The CSV lacks timestamps to verify it. The margin is a classifier score, not a probability.</p>
+<h2 id="test-records">Test records</h2>
+<ul>
+<li><a href="ResultsV2/Tests.txt">All 20 automated tests</a> include the guided 40-trial session, stale data, malformed reports, phase changes, removal, model integrity and split checks.</li>
+<li><a href="ResultsV2/metrics.json">Recorded metrics</a> and <a href="ResultsV2/stress.csv">counts for every seed</a> show all failures and inconclusive outcomes.</li>
+<li><a href="ResultsV2/loopback.txt">Device simulation</a> exercised real HTTP requests on the laptop. <a href="ResultsV2/browser.txt">Chrome checks</a> covered the phone view with a mock server and the offline dashboard. Run <code>loopback_test.py</code> separately. The optional <code>browser_test.py</code> requires Playwright and Chrome.</li>
+<li><a href="Firmware/Build.txt">Firmware build</a>, <a href="ResultsV2/decoder.txt">decoder checks</a> and <a href="ResultsV2/stream.txt">noisy serial stream</a> cover the software path. A broken frame trailer can be recognized. The protocol lacks a checksum for arbitrary payload corruption. No controller was flashed.</li>
+</ul>
+<p>When hardware arrives, start with the <a href="#physical-trials">controlled trials</a>. For stationary objects test an unchanged scene, placement, ten minutes untouched, and removal. Repeat on a different day with frozen settings. Keep misses, false alerts and inconclusive readings separate. No output can establish a room is empty.</p></article><article id="one-side"><h1 id="one-sided-detection-of-stationary-objects">One-sided detection of stationary objects</h1>
+<p><strong>The extra hardware needs to expose the echo before target tracking.</strong> A concrete bench option is <a href="https://urad.es/en/product/urad-radar-usb/">uRAD USB at 24 GHz</a>. The manufacturer's <a href="https://urad.es/wp-content/descargables/uRAD%20-%20Datasheet%20-%20USB%20v1.2%20-%20EN.pdf">USB v1.2 datasheet</a> lists a 55 × 77 × 5 mm device with a 30° × 30° field. The 44 × 15 mm Thermite bay cannot hold it. The manufacturer's base price was €199 before tax at review. Borrow or evaluate a board before redesigning the case. Check <a href="#radio-use">radio use</a> first.</p>
+<p>Mount the USB radar on a rigid stand on the near side. Use a separate USB connection to a laptop. Leave the V4 radar off during this test. The host code accepts saved samples, so there is no change to the V4 PCB, battery or UART. <a href="#laptop-setup">Laptop setup</a> defines the PowerShell variable used below.</p>
+<h2 id="fixed-mount-with-a-previous-baseline">Fixed mount with a previous baseline</h2>
+<ol>
+<li>Read <a href="https://urad.es/wp-content/descargables/uRAD%20-%20User%20Manual%20SDK1.1%20-%20USB%20-%20EN.pdf#page=25">uRAD USB SDK 1.1, pp. 25–26</a>. Use Mode 2 sawtooth, Save IQ data. Leave gain, sweep, timing, starting frequency and sample count unchanged. The example assumes 200 samples over 200 MHz. Substitute your actual values. These numbers are processing examples and do not establish permission to transmit.</li>
+<li>Verify an open-air return with a large metal sheet normal to the beam, initially about 2 m from the radar. Mount it on a nonmetal stand. Remove only the sheet for the baseline. Repeat with the wall in place. Use a rigid mount and prevent plate movement. Keep the operator away on both conditions. Let everything settle for 15 seconds then save 100 or more ramps. Inspect raw values for clipping. A saturated receiver needs a new setup.</li>
+<li>The GUI appends to <code>I_FMCW_sawtooth.txt</code> and <code>Q_FMCW_sawtooth.txt</code>. Stop saving and put each matched file pair in its own folder. The importer expects one ramp per row, numeric samples alone or matching date and time columns at either end. It rejects mismatched timestamps, flat chirps and unexpected lengths. It cannot verify gain or radio settings from the file.</li>
+<li>Collect at least 6 independent empty records in <code>raw/fit/01</code> onward, 4 other empty records in <code>raw/cal/01</code> onward, and 6 placed records in <code>raw/placed/01</code> onward. Interleave conditions across time. Include the range of normal warm-up drift in empty data. Reserve fresh empty and placed records in <code>raw/test/01</code> onward. Record the labels independently. Do not split one take into train and test.</li>
+</ol>
+<pre><code class="language-powershell">foreach ($role in 'fit','cal','placed','test') {
+  foreach ($take in Get-ChildItem &quot;raw/$role&quot; -Directory) {
+    &amp; $py walllab.py urad $take.FullName &quot;profiles/$role/$($take.Name).npz&quot; --ns 200 --bw 200
+    if ($LASTEXITCODE) { throw &quot;Check the paired I/Q files&quot; }
+  }
+}
+&amp; $py walllab.py fit profiles/fit profiles/cal radar-model.npz
+&amp; $py walllab.py learn profiles/fit profiles/placed radar-examples.npz
+&amp; $py walllab.py check radar-model.npz profiles/test/01.npz --examples radar-examples.npz
+</code></pre>
+<p>The empty-scene model works alone. Omit <code>learn</code> and <code>--examples</code> for new objects. Keep the reference frozen until a known-empty recheck justifies replacing it.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CHANGE</td>
+<td>One or more retained spectral features repeatedly departed from the empty scene.</td>
+</tr>
+<tr>
+<td>RECHECK_BASELINE</td>
+<td>New raw radar models can flag broad changes that resemble drift. Treat this as inconclusive. Check the fixture, restore the known empty scene and collect fresh references.</td>
+</tr>
+<tr>
+<td>PLACED_LIKE</td>
+<td>At least four of five time blocks resembled labeled examples. This is a similarity test tied to the calibration.</td>
+</tr>
+<tr>
+<td>UNSTABLE or MIXED</td>
+<td>The trial is inconclusive. Check motion, intermittent responses and mount stability.</td>
+</tr>
+<tr>
+<td>NO_EVIDENCE or BASELINE_LIKE</td>
+<td>No reliable separation. A real object may still be present.</td>
+</tr>
+<tr>
+<td>strongest</td>
+<td>Index into features, starting with 0 for FFT bin 2. Ignore this index on inconclusive or negative runs.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two learned decisions use the same signal. They are correlated. <code>agreement</code> requires both to be positive. Large changes in geometry, including movement of the mount itself, can produce a false positive. The supervised rule can miss unfamiliar reflectors. Repeat after 1 minute and 10 minutes, and again after removal. Require recovery on removal.</p>
+<h2 id="what-the-model-keeps">What the model keeps</h2>
+<p>The host removes the ADC offset <strong>within each ramp</strong>, applies a Hann window, takes a complex FFT and combines energy at opposite beat signs. Bins 2–13 are retained. Removing an average <em>across</em> ramps at this step would erase a stationary echo. At 200 MHz sampled sweep, the nominal bin spacing is 0.75 m. The first retained bin nominally corresponds to 1.5 m. This intentionally leaves a close-range blind region. Use a measured reflector to check bin placement. Windows, coupling, unknown effective bandwidth, multipath and propagation delay make the bin index an unreliable absolute range. Even a persistent return cannot identify the side of the wall without controls.</p>
+<p>A V4 serial target list cannot be converted into these samples. The included importer has been exercised with simulated file pairs. Verify the text layout on a purchased unit before committing to a mechanical redesign.</p>
+<h2 id="no-previous-baseline">No previous baseline</h2>
+<p>If an object was always present, a single stationary measurement cannot generally distinguish it from unknown furniture and wall echoes. Use a second dimension. Move the raw radar laterally on a rigid guide, keeping clearance and orientation fixed. A starting trial is 21 stops over 1 m. Stop completely at each position. Convert recordings using <code>urad</code> into <code>stops/00.npz</code> through <code>stops/20.npz</code>.</p>
+<pre><code class="language-powershell">&amp; $py walllab.py scan stops scan.csv
+&amp; $py scan_view.py scan.csv scan.html
+</code></pre>
+<p>The map subtracts each bin's median across positions. Scan back in reverse and align the physical positions. Look for a localized feature that repeats at the same place. Repeat with the known object relocated, without changing the wall. A patch that moves with it is more persuasive than one at a fixed stud. Wide objects can cancel, and wall irregularities or changing coupling can dominate.</p>
+<p>This is noncoherent contrast. A true synthetic aperture also needs phase stability and measured antenna locations. Do not claim imaging resolution from these plots. <a href="Rebar.html">Real laboratory scans</a> illustrate spatial contrast on a different instrument and task, steel <strong>within</strong> concrete. No accuracy for objects across a room follows from them.</p></article><article id="evidence"><h1 id="detecting-motion-and-stationary-objects-through-drywall">Detecting motion and stationary objects through drywall</h1>
+<p><strong>Engineering decision for Thermite V4</strong> · 12 December 2026</p>
+<p>Keep V4 intact for a motion trial. For the one-sided stationary-object requirement, allocate the next prototype to <strong>raw 24 GHz FMCW measurements with a frozen background reference</strong>. If the far side is accessible, try the existing StickC-Plus2 Wi-Fi radio and a fixed laptop first. That experiment costs no extra radio hardware. Its false alerts on a published sample make it unsuitable as the sole detector.</p>
+<p><a href="#start">Bench instructions</a> · <a href="#one-side">One-sided radar setup</a> · <a href="Rebar.html">Measured scan example</a></p>
+<h2 id="what-v4-can-observe">What V4 can observe</h2>
+<p>The V4 design contains a 44 × 15 mm Ai-Thinker Rd-03D_V2, a 38 × 30 mm carrier and an M5Stack StickC-Plus2. The <a href="../Thermite-V4/Checks/Fit.txt">project fit report</a> places the long dimension of the radar along the long dimension of the base. Its gold patches face the base, dock and wall. The <a href="../Thermite-V4/Firmware/src/main.cpp">project firmware</a> reads 256000 baud, reports fresh tracks to the browser and leaves radar configuration alone.</p>
+<p><a href="https://docs.ai-thinker.com/en/Rd-03D_V2/index.html">Ai-Thinker</a> describes a 24 GHz FMCW radio with one transmitter, two receivers and proprietary tracking. The <a href="https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Public%20Document%20Center/Radar/rd-03/Rd-03D_V2/Specification/Rd-03D_V2_V1.0.0%20Specification-20250401.pdf">specification, pp. 6–7 and 11–13</a> gives a typical 8 m open-field distance and warns about vibration, rear sensitivity, intervening metal, fans and other moving objects. Wall mounting means the antenna is installed on a wall facing a room. That rating says nothing about propagation through the wall.</p>
+<p>The <a href="https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Public%20Document%20Center/Radar/rd-03/Rd-03D_V2/Support/Rd-03D_V2quick_start_guide.pdf#page=14">V2 protocol, §§3.5–3.6</a> describes three possible slots containing X, Y, velocity and a distance-per-pixel field. Single-target is the default. A reported zero speed is a valid observation. The tracker may later remove a stationary target. The interface provides no documented array of complex echoes or calibrated echo strength. Storing the last track would indicate where something was last observed. It cannot show that it stayed there.</p>
+<p>This creates a concrete information limit. When the radar sends the same empty frame for two different scenes, no downstream classifier can distinguish those scenes from that frame. The static test must preserve a feature that differs after motion has stopped, such as a range spectrum or the frequency response of a fixed Wi-Fi path.</p>
+<h2 id="what-earlier-experiments-establish">What earlier experiments establish</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Consequence for Thermite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://researchoutput.ncku.edu.tw/en/publications/measurement-of-heart-and-breathing-signals-of-human-subjects-thro/">Chen and Chuang, 1988</a> measured small periodic movements behind brick and dry rubble using separate 10 and 2 GHz systems. <a href="https://pubmed.ncbi.nlm.nih.gov/10646285/">Chen et al., 2000</a> investigated 450 and 1150 MHz.</td>
+<td>A person who is sitting still can still generate tiny movements. An inanimate object may have no such signal. The frequencies, antenna systems and clutter cancellation differ.</td>
+</tr>
+<tr>
+<td><a href="https://ieeexplore.ieee.org/document/5109740/">Yoon and Amin, 2009</a> studied spatial wall filtering. <a href="https://www35.homepage.villanova.edu/moeness.amin/paper_pdf/tivive_bouser_amin_SubProjApp_April2015.pdf">Tivive, Bouzerdoum and Amin</a> used spatial and frequency measurements to estimate wall clutter.</td>
+<td>A second antenna position provides information when a blank reference is missing. The included median comparison is a simpler experiment. It does not reproduce their reconstruction.</td>
+</tr>
+<tr>
+<td><a href="https://www.ll.mit.edu/sites/default/files/page/doc/2018-05/19_1_4_Peabody.pdf">MIT Lincoln Laboratory, 2012</a> used a dedicated through-wall radar. <a href="https://people.csail.mit.edu/fadel/papers/wivi-paper.pdf">Wi-Vi, 2013</a> cancels static returns. <a href="https://www.usenix.org/conference/nsdi14/technical-sessions/presentation/adib">WiTrack, 2014</a> used reflections to track movement.</td>
+<td>Successful motion cancellation can suppress precisely the static response needed here. Keep separate measurements for changes across time and absolute scene differences.</td>
+</tr>
+<tr>
+<td><a href="https://web.ece.ucsb.edu/mostofi-lab/code-data/WiFiImagingData2014">Mostofi Lab</a> used directional Wi-Fi links at many positions. <a href="https://tns.thss.tsinghua.edu.cn/~yangzheng/papers/Wu-DeMan-JSAC2015.pdf">DeMan, 2015</a> studied stationary and moving humans.</td>
+<td>A single Wi-Fi link is an inexpensive change sensor. One link does not have enough independent spatial information to produce a room map.</td>
+</tr>
+<tr>
+<td><a href="https://www.jpl.nasa.gov/news/finder-search-and-rescue-technology-helped-save-lives-in-nepal/">NASA JPL's FINDER account, 2015</a> reports field use of a dedicated radar after the Nepal earthquake.</td>
+<td>A field demonstration on specialist equipment cannot establish rescue reliability for this prototype.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.3389/fphys.2024.1344221">Pramanik and Islam, 2024</a> used a 24 GHz continuous-wave sensor with about 10 cm brick or 5 cm wood and 20–100 cm subject distances. The study used 35 single-person recordings from seven subjects.</td>
+<td>Direct evidence of short-range signal transmission under specific conditions. Its endpoint was extracting a signal from known subjects. Empty-room specificity was a different question.</td>
+</tr>
+<tr>
+<td><a href="https://www.mdpi.com/2072-4292/16/8/1426">Paun, 2024</a> imaged two metal cylinders behind 3 cm MDF with a 24 GHz radar on a rail, sampling every centimetre.</td>
+<td>This is the closest static-object demonstration. The rail, access to the intermediate-frequency signal and spatial processing are essential differences from V4. MDF is not a gypsum cavity wall.</td>
+</tr>
+<tr>
+<td><a href="https://www.impact.yildiz.edu.tr/articles/frequency-modulated-continuous-wave-radar-based-through-wall-human-detection-for-emergency-response-36970">Malik, Taysi and Karslıgil</a> report 97.1% presence accuracy and 84.5% static versus movement accuracy. <a href="https://doi.org/10.1109/LES.2025.3619147">IEEE paper</a>.</td>
+<td>Their abstract supports separating the tasks. I could not independently verify their trial split or obtain a matching V4 dataset. Neither percentage is a project specification.</td>
+</tr>
+<tr>
+<td><a href="https://ieeexplore.ieee.org/abstract/document/11146325">Static-object Wi-Fi classification, 2025</a> and <a href="https://github.com/SulavGaire/StaticSense">Gaire et al., StaticSense</a> use changes in the wireless channel.</td>
+<td>This motivates the second firmware path. The public StaticSense data have severe geometry constraints. The replay below exposes the resulting uncertainty.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <a href="https://www.flir.com/en-gb/discover/home-outdoor/can-thermal-imaging-see-through-walls/">thermal camera</a> sees the surface temperature of ordinary opaque drywall. Heat patterns can have other causes. Contact vibration sensing can complement activity tests, but a stationary object isolated from the panel need not excite it. A tag could give positive identity for an instrumented asset. It would change the problem for untagged objects.</p>
+<h2 id="how-much-signal-might-survive">How much signal might survive?</h2>
+<p>A first-order <a href="https://www.ll.mit.edu/sites/default/files/outreach/doc/2018-07/lecture%202.pdf">monostatic radar equation</a> gives received power proportional to target reflectivity divided by the fourth power of range. If the wall costs L dB one way, the return crosses it twice. Holding every other variable constant gives the following planning values.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>One-way loss</th>
+<th>Echo power remaining</th>
+<th>Range relative to the same target in air</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 dB</td>
+<td>25.1%</td>
+<td>71%</td>
+</tr>
+<tr>
+<td>6 dB</td>
+<td>6.3%</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>10 dB</td>
+<td>1%</td>
+<td>32%</td>
+</tr>
+<tr>
+<td>15 dB</td>
+<td>0.1%</td>
+<td>18%</td>
+</tr>
+</tbody>
+</table></div>
+<section class="instrument"><b>PLANNING MODEL &nbsp; / &nbsp; SAME TARGET</b>
+<div class="metrics"><div><span>One-way loss</span><output id="db"></output></div><div><span>Echo power remaining</span><output id="power"></output></div><div><span>Relative range</span><output id="range"></output></div></div>
+<input id="loss" type="range" aria-label="One-way wall loss, dB" min="0" max="20" step=".1" value="6">
+<p>Change one-way loss from 0 to 20 dB. Reflection from the wall itself and receiver overload are outside this estimate.</p></section><p>The multipliers are <code>10^(-2L/10)</code> for power and <code>10^(-L/20)</code> for range. A <a href="https://wireless.engineering.nyu.edu/wp-content/uploads/2021/12/142GHzIndoorTRreport.pdf#page=25">NYU Wireless experiment, Fig. 2.8 and Table 2.4</a> measured 3.31 and 4.15 dB mean co-polarized loss at 28 GHz for two polarizations on its 14.5 cm partition. That is a useful nearby-frequency measurement. It cannot determine loss for a different 24 GHz mount. Foil, mesh, metal studs, moisture, seams, polarization, wall reflection and receiver compression can dominate. Do not multiply the vendor's 8 m number into a predicted range.</p>
+<p>From the <a href="https://www.ti.com/lit/wp/spyy005a/spyy005a.pdf">FMCW equations</a>, ideal two-reflector separation is approximately c/(2B). A complete 250 MHz sweep would give about 0.60 m. A 200 MHz sweep gives 0.75 m. The sensor's operating band does not establish its actual sweep. Millimetre coordinates, interpolation and the protocol's 330 mm example do not establish millimetre separation of objects. At 24.125 GHz the wavelength is about 12.4 mm. A 1 mm radial movement produces about 1.01 rad of two-way phase change. That explains both sensitivity to slight movement and why a shifting fixture can overwhelm the signal.</p>
+<h2 id="replay-1-humans-behind-barriers">Replay 1 · Humans behind barriers</h2>
+<p>I verified the authors' MD5 checksum for the <a href="https://zenodo.org/records/10779256">University of West Attica release, Uzunidis et al., Zenodo 10779256</a>. The instrument was a Novelda X4M200 UWB sensor. The authors report nine people, a 30 cm wall in the standing setup and a 20 cm wall in the lying setup, with distances from 1 through 4 m. Different posture and wall thickness are confounded.</p>
+<p>I used 119 occupied and 24 empty original CSV sessions, excluding the overlapping derivatives. Each session provides one 40-second window after a five-second settling period, at the stated 17 Hz. The program checks for duplicate measurement blocks. It splits by the parity of the published participant folder or empty-session number, consistently across both setups. Odd groups develop the rule. Even groups test it. Identity linkage depends on the authors' numbering. This split tests additional recordings of the same environments. It does not hold out an entire building.</p>
+<p>After detrending, a Hann-windowed spectrum pools three adjacent range bins. The peak score divides power in 0.10–0.55 Hz by the same neighborhood's mean 1.5–5 Hz power. It takes the largest ratio across 0.75–5.5 m. That band includes breathing-like motion and can also include equipment or environmental vibration. No breathing rate or medical interpretation is returned.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Development rule</th>
+<th style="text-align: right;">Occupied flagged, of 70</th>
+<th style="text-align: right;">Empty alerted, of 12</th>
+<th style="text-align: right;">Balanced accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximum standard deviation</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">86.4%</td>
+</tr>
+<tr>
+<td>Maximum normalized spectral peak</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">93.6%</td>
+</tr>
+<tr>
+<td>Mean normalized band power at strongest location</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">91.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>I selected the best development rule and fixed its threshold at 182.894 in this dataset's score units. The score has no direct equivalent in a V4 track report.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Held-out recordings</th>
+<th style="text-align: right;">Hits</th>
+<th style="text-align: right;">Misses</th>
+<th style="text-align: right;">False alerts</th>
+<th style="text-align: right;">Correct negatives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standing</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Lying down</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table></div>
+<section class="instrument"><b>UWB REPLAY &nbsp; / &nbsp; 61 HELD-OUT RECORDINGS</b>
+<div class="metrics"><div><span>Peak threshold</span><output id="threshold"></output></div><div><span>Occupied flagged</span><output id="hits"></output></div><div><span>Empty alerted</span><output id="alerts"></output></div></div>
+<input type="range" aria-label="Exploratory peak threshold" id="peak" min="0" max="1000" step="any" value="182.893812">
+<p>Explore sensitivity to the threshold. These are X4M200 recordings. Changing this slider does not update a model or alter the results below.</p>
+<button id="reset">Restore development threshold</button></section><p><a href="replay_results.csv">Per-session results</a> show a 95.9% hit rate and 16.7% false-alert rate. Both misses were in the lying group, at 3 and 3.5 m. The 4 m result is only seven occupied observations. It does not establish a reliable range. Illustrative 95% Wilson intervals are 86.3–98.9% for hits and 4.7–44.8% for false alerts if recordings were independent. Repeated people and rooms weaken that assumption.</p>
+<p><strong>Can it work with no motion history?</strong> In a secondary analysis using one frame per session, I fitted a median spectrum for each label and setup on development groups, then picked the nearer spectrum. The full scene band flagged 45/49 occupied and 3/12 empty. A control using only bins nearer than 0.75 m still flagged 35/49 occupied and 2/12 empty. This suggests that setup differences, coupling or indirect paths can carry label information. <a href="snapshot_results.csv">Single-frame scores</a> cannot establish that the system localized a stationary target. These were human recordings, never a test of inert objects.</p>
+<h2 id="replay-2-objects-that-stay-still">Replay 2 · Objects that stay still</h2>
+<p>The optional firmware uses <a href="https://docs.espressif.com/projects/esp-idf/en/v4.4.7/esp32/api-guides/wifi.html">Espressif's channel state information interface</a> on the <a href="https://docs.m5stack.com/en/core/StickC-Plus2">StickC-Plus2</a>. When the test client polls, the firmware retains the latest eligible 20 MHz legacy training field sample from that associated client. The recorder drops duplicates, selects one modulation mode, checks for gaps and uses 50 signed subcarrier pairs. It removes the common amplitude scale of each packet. This reduces gain drift but also removes a flat attenuation change. The output is sensitive to the whole link. Movement on either side can shift it.</p>
+<p>Two models address different questions.</p>
+<ul>
+<li><strong>Did the scene change?</strong> Split each recording into five blocks. Learn the median empty profile and robust per-feature scale, with a 0.20 dB floor. Estimate the strongest direction of empty-scene variation with singular value decomposition. Attenuate it by 75%. Look for the same signed departure in at least four blocks. Combine the five strongest Wi-Fi departures or the single strongest radar bin. Freeze a threshold of 1.15 times the worst separate empty calibration score, floored at 1. Reject large block-to-block spread. These are prototype settings, not universal constants.</li>
+<li><strong>Does it resemble a learned placement?</strong> Store one median vector for each labeled training take. For each new block, the three nearest reference vectors vote. Four of five block votes are needed for a placed-like or baseline-like decision. The joint flag requires both a persistent change and placed-like similarity. No identity label is assigned.</li>
+</ul>
+<p>I replayed the <a href="https://github.com/SulavGaire/StaticSense/tree/79c5a0f98b6a66ab317c3293553f701fe380fc78">StaticSense public sample</a>. The <a href="https://github.com/SulavGaire/StaticSense/blob/79c5a0f98b6a66ab317c3293553f701fe380fc78/StaticSense.pdf">paper's hardware section</a> describes two ESP32 modules only 6 cm apart in a foil-wrapped 20 × 20 × 6 cm box. This is a useful test of stationary features. It has no drywall. The sample uses 40 MHz channel data, so its carrier selection differs from the 20 MHz Lab firmware. The trial software fits new parameters on site.</p>
+<p>Each of the 70 files contributed its first 25 complete packets. Some recordings were very short. Malformed lengths were skipped. No time, filename, signal strength or class name entered the feature vector. On the repository split I used six training empty files for fitting, four for calibration, and all 35 training files for the optional example classifier. The evaluation records were separate. The supervised check was added after seeing the original detector's false alerts. Treat this comparison as exploratory.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Method on repository split</th>
+<th style="text-align: right;">Objects flagged, of 25</th>
+<th style="text-align: right;">Empty flagged, of 10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frozen change model</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Labeled three-neighbor model</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Both positive</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="static_results.csv">Original-split results</a> keep all trials in the denominator, including four unstable object trials. <strong>Five false alerts in ten empty tests is a failed deployment result.</strong> The files are time-clustered by class. Instrument drift can look like an object.</p>
+<p>I then tested sensitivity to calibration coverage. I combined the sample files, sorted by timestamp within each label and held out consecutive fifths of each label, one fifth at a time. The training empty takes were alternated between fitting and calibration. <a href="static_results.folds.csv">This exploratory repartition</a> gave 35/50 object flags and 1/20 empty alerts under the joint rule. The training set now includes times on either side of test data, more examples and the same classes. It does not supersede the original split or measure generalization to another day. This is why the guided trial alternates conditions with randomized order and reserves later trials.</p>
+<h2 id="replay-3-stationary-radar-and-changing-backgrounds">Replay 3 · Stationary radar and changing backgrounds</h2>
+<p>A physical raw 24 GHz board was unavailable. To check the processing logic, <a href="bench.py">bench.py</a> generated complex 200-sample ramps with one dominant wall response, five fixed echoes, noise, gain jitter and controlled changes. A trial contains 75 ramps. Target phase stays constant within each stationary trial. Target signal levels are arbitrary digital units. They do not correspond to material, size or distance.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>100 simulated trials per row</th>
+<th style="text-align: right;">Original empty training</th>
+<th style="text-align: right;">Broader empty training</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference scene</td>
+<td style="text-align: right;">1 flag</td>
+<td style="text-align: right;">0 flags</td>
+</tr>
+<tr>
+<td>Brief change during first block only</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Empty with phase drift</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Fixed return, amplitude 1</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
+<td>Fixed return, amplitude 3</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">76</td>
+</tr>
+<tr>
+<td>Fixed return, amplitude 10</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">99</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="synthetic.csv">Simulation output</a> shows flags from the change model. I added empty examples spanning the simulated drift after observing the failure. This diagnostic trades weak-target sensitivity for fewer false alerts. It is not an independent estimate of hardware performance. The example classifier trained on the strong target also missed many weaker ones. Avoid using it as a mandatory gate for unfamiliar objects.</p>
+<p>For the baseline-free test I also processed <a href="https://zenodo.org/records/10962520">Solla's 2024 pulsed radar data</a> and inspected all three specimens. The <a href="Rebar.html">contrast plots</a> show recurring arcs from stationary reinforcement in laboratory specimens. Acquisition used a moving 2.3 GHz ground-coupled antenna. This illustrates what moving the sensor adds. It validates neither the proposed USB radar nor through-room object detection.</p>
+<h2 id="physical-trials">Physical trials</h2>
+<p>Use a full-height interior gypsum partition in a controlled room as the initial assumption. A small panel can leak energy around its edges. Document the actual construction and use no information about a specific person without their consent.</p>
+<ol>
+<li><strong>Isolate the electronics.</strong> Follow <a href="../Thermite-V4/Readme.md">V4 wiring and bench checks</a>. The vendor lists 5 V, at least 200 mA capability and a 100 mV ripple limit. The controller's spare capacity under Wi-Fi load is unverified. Check the loaded supply before connecting the full assembly. Test with the sensor disconnected as a negative link control.</li>
+<li><strong>Isolate the enclosure.</strong> Keep a supported test stand fixed and compare open room, printed base, dock and full wall. Repeat at both orientations. The CAD puts the module shelf about 3.8 mm above the outside of the base with a dock extending another 3 mm. The assembly has steel tacks, fasteners and a controller behind the antenna. At a 12.4 mm wavelength small changes in clearance can matter. Record and reproduce the best orientation on a separate day.</li>
+<li><strong>Separate movement from retained tracks.</strong> Trial a person moving across the far-side mark, a person already seated before startup, a walk followed by sitting still for 60 seconds, an empty far side with near-side walking and an empty room with a fan. Run separate tests with a large object already placed, including a fresh power cycle. A delayed disappearance after a walk measures tracking memory.</li>
+<li><strong>Challenge the static evidence.</strong> Stage placement, 10 minutes untouched, removal, then a sham handling cycle. Repeat at 1 m and 2 m when in the validated sensor gate. For raw radar start at 2 m to clear excluded bins. Change one factor per series. A result that follows the operator, a cable or the mounting pressure fails.</li>
+<li><strong>Decide before collecting.</strong> Use the guided 10 + 10 held-out trials as a screen. A suggested engineering target for continuing is at least 9/10 placed flags, no empty flags and at most one inconclusive trial. Then freeze settings, collect at least 30 new trials per condition across different days and repeat on a second wall. Count false alerts on near-side movement separately. Even 0/30 false alerts gives an approximate 95% Wilson upper limit of 11.4% under independence. Report invalid attempts and misses. No threshold here qualifies the device for safety use.</li>
+</ol>
+<h2 id="radio-use">Radio use</h2>
+<p>Canada is a conditional example based on the project locale. <a href="https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/devices-and-equipment/radio-equipment-standards/radio-standards-specifications-rss/rss-220-devices-using-ultra-wideband-uwb-technology">ISED RSS-220, §§1 and 6.3</a> restricts through-wall UWB imaging operation to specified public-authority law enforcement, emergency rescue or firefighting organizations for service or necessary training. The UWB work here was offline replay. It is not a recommendation to operate a UWB through-wall device privately.</p>
+<p>RSS-220 defines UWB by measured bandwidth. A 24 GHz label alone does not determine the applicable certification. Check the exact equipment, configuration and intended use against <a href="https://www.ised-isde.canada.ca/site/spectrum-management-telecommunications/en/devices-and-equipment/radio-equipment-standards/radio-standards-specifications-rss/rss-210-licence-exempt-radio-apparatus-category-i-equipment">ISED RSS-210</a> and the relevant local requirements. I have not established Canadian authorization for either radar assembly. No hardware was transmitted from, modified or flashed in this work.</p>
+<h2 id="reproduce-the-measurements">Reproduce the measurements</h2>
+<p>Use the <a href="#laptop-setup">Python setup</a>. The local workspace has verified copies in <code>../../tmp/walllab</code>. The portable package leaves out the original data archives. For another computer, put the <a href="https://zenodo.org/records/10779256">West Attica archive</a> at <code>uwb.zip</code>, the <a href="https://github.com/SulavGaire/StaticSense/archive/79c5a0f98b6a66ab317c3293553f701fe380fc78.zip">pinned StaticSense archive</a> at <code>static.zip</code> and <a href="https://zenodo.org/records/10962520">Pulsed radar.zip</a> at <code>rebar.zip</code> in your own data folder. Use a copy of this package when regenerating results. These commands replace only the named replay reports and generated CSVs.</p>
+<pre><code class="language-powershell">$data = &quot;../../tmp/walllab&quot;
+&amp; $py replay.py &quot;$data/uwb.zip&quot;
+&amp; $py snapshot.py &quot;$data/uwb.zip&quot;
+&amp; $py static_replay.py &quot;$data/static.zip&quot;
+&amp; $py bench.py
+&amp; $py scan_view.py &quot;$data/rebar.zip&quot; Rebar.html
+&amp; $py -B -m unittest -v
+</code></pre>
+<p>The archive checks for the UWB and pulsed radar records use the publishers' MD5 values. The StaticSense snapshot came from commit <code>79c5a0f98b6a66ab317c3293553f701fe380fc78</code>. Source data were read as data. No third-party training code or pretrained weights were executed.</p></article></main><script>
+const data=[[664.5389254379942, 1], [5068.414383400582, 1], [304.8040794504881, 1], [925.895932438004, 1], [2541.355535273463, 1], [219.15920150471754, 1], [247.87194130216056, 1], [877.2635451105175, 1], [8841.189379444239, 1], [524.0329488353871, 1], [792.5879402064768, 1], [240.32412193728274, 1], [225.47688971526333, 1], [183.37412185469117, 1], [10525.068712014805, 1], [1653.7382601608288, 1], [191.34662435972845, 1], [1618.2046577825818, 1], [160.54616670556658, 1], [51.31142949059066, 1], [386.1229256813938, 1], [7.524600118038652, 0], [18.332016017571945, 0], [94.5851616593806, 0], [12.031525640468406, 0], [7.562298479392508, 0], [18354.93614248384, 1], [112050.43837429045, 1], [11172.00327382344, 1], [14275.611131287122, 1], [9425.033903278247, 1], [6038.266137445711, 1], [2936.622504987303, 1], [12254.902057194236, 1], [2091.2228155469156, 1], [3907.6154531158786, 1], [7676.703967109982, 1], [3130.023961966282, 1], [1840.0687881361123, 1], [1751.9585364110035, 1], [18736.936778235282, 1], [12973.906610915566, 1], [1601.6138724109553, 1], [21273.842358294292, 1], [1175.5407954837865, 1], [5112.387074883367, 1], [1927.2529049692146, 1], [6289.2381004255585, 1], [8114.058932787078, 1], [13264.506230357245, 1], [12151.120914052646, 1], [623.4414702999969, 1], [1161.5660814827863, 1], [2519.92885975469, 1], [51.89461821507401, 0], [237.94434680199853, 0], [45.7804404228443, 0], [738.911606647611, 0], [51.15662685732862, 0], [56.892466177233096, 0], [54.54944189500241, 0]];
+const el=id=>document.getElementById(id);
+function update(){
+ let d=+el('loss').value, t=+el('peak').value;
+ el('db').textContent=d.toFixed(1)+' dB';
+ el('power').textContent=(100*10**(-d/5)).toFixed(2)+'%';
+ el('range').textContent=(100*10**(-d/20)).toFixed(1)+'%';
+ el('threshold').textContent=t.toFixed(1);
+ el('hits').textContent=data.filter(([v,y])=>y && v>t).length+' / 49';
+ el('alerts').textContent=data.filter(([v,y])=>!y && v>t).length+' / 12';
+}
+el('loss').oninput=el('peak').oninput=update;
+el('reset').onclick=()=>{el('peak').value='182.893812';update()};update();
+</script></body></html>

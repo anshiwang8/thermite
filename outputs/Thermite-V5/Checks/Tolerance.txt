@@ -1,0 +1,37 @@
+Thermite V5 / Radar cassette / geometric sampling in mm
+
+Source outline 44 x 15, tolerance +/-0.2. Minimum board 43.8 x 14.8 in a 45 x 16 seat.
+Centre sweep 13 x 13 = 169 points at 0 degrees. Additional angles in 0.1 degree increments,
+with edge, centre and corner translations bounded by the rotating R2 outline.
+Sampled positions per keeper 475. Maximum tested angle 1.7 degrees.
+Conservative XY bounding rectangles for all 142 external reference features. Each rear feature
+is shifted vertically with PCB thickness. Printable supports and keeper silhouettes are sectioned
+from the current exported CAD meshes. No applied force, PCB warp, print error or shrinkage assumed.
+
+Minimum board overlap at connector end  22.70 mm2
+Minimum board overlap at opposite end  10.33 mm2
+
+1.0 mm   Keeper-1p0
+  Min projected bearing at upper, left and right keeper lands   4.83  0.69  0.69 mm2
+  Smallest front projected gap   0.996 mm   Front contact region 1 -1
+  Smallest rear projected gap   0.365 mm   Back component 6
+
+1.2 mm   Radar-keeper
+  Min projected bearing at upper, left and right keeper lands   4.83  0.69  0.69 mm2
+  Smallest front projected gap   0.996 mm   Front contact region 1 -1
+  Smallest rear projected gap   0.365 mm   Back component 6
+
+1.4 mm   Keeper-1p4
+  Min projected bearing at upper, left and right keeper lands   4.83  0.69  0.69 mm2
+  Smallest front projected gap   0.996 mm   Front contact region 1 -1
+  Smallest rear projected gap   0.365 mm   Back component 6
+
+1.6 mm   Keeper-1p6
+  Min projected bearing at upper, left and right keeper lands   4.87  0.69  0.69 mm2
+  Smallest front projected gap   0.996 mm   Front contact region 1 -1
+  Smallest rear projected gap   0.402 mm   Header tab -1
+
+PASS   Positive support at both ends and all three bearing regions throughout the sampled poses.
+PASS   No modeled feature-to-carrier intersections in these samples.
+The reference component locations are estimates. Confirm actual faces, seats, thickness, lead exit and
+component heights with the fit plate before mounting. These results do not guarantee fit or RF performance.

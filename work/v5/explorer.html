@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Thermite V5 • Service model</title>
+<style>
+:root{color-scheme:light;--ink:#15343c;--teal:#126e68;--bg:#f3f6f3;--line:#cfdbd8;--sub:#4c676c;--accent:#a9e6cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,nav,.flex,.tools,.choices,.detail,.opt,.slider>label,footer,.wordmark,.feature{display:flex;align-items:center}
+header,nav,.opt,.slider>label,footer{justify-content:space-between}
+header{padding:19px clamp(18px,3vw,55px);background:#0f3037;color:#f6fcfa;gap:12px;flex-wrap:wrap}
+.wordmark{font-weight:750;letter-spacing:.13em;gap:12px;font-size:17px}
+.wordmark svg{width:34px;height:34px}
+.wordmark span{padding-left:12px;border-left:1px solid #567273;color:var(--accent);font-weight:500}
+header p{font-size:14px;color:#c0d9d6;letter-spacing:.02em}
+p,h1,h2{margin:0}
+main{margin:0 auto;width:min(100%,1710px);padding:clamp(16px,2.5vw,45px);display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(16px,3vw,54px)}
+button,input,select{font:inherit;color:inherit;touch-action:manipulation}
+button,select{display:flex;justify-content:center;align-items:center;gap:9px;background:transparent;border:1px solid transparent;padding:8px 13px;min-height:42px;font-size:14px;font-weight:600;border-radius:9px;cursor:pointer}
+button:hover{background:#e0eae5}
+button:active{transform:translateY(.5px)}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #e89b25;outline-offset:3px}
+button:disabled,input:disabled{cursor:default;opacity:.45}
+nav{gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.choices,.tools{gap:3px;background:#e5ede9;border-radius:12px;padding:3px}
+.tools button{min-width:39px;padding-inline:10px}
+#minus,#plus{font:500 23px/1 "Segoe UI",sans-serif}
+small,.mono{font:600 12px/1.4 "Cascadia Mono",Consolas,monospace;letter-spacing:.07em;color:var(--teal)}
+.stage{isolation:isolate;position:relative;height:clamp(420px,61vh,850px);min-width:0;border-radius:19px;overflow:hidden;background:radial-gradient(#fcfdfb, #eef2ef);border:1px solid var(--line)}
+canvas,#alt{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;touch-action:none}
+canvas{cursor:grab;outline-offset:-6px!important}
+canvas:active{cursor:grabbing}
+#alt{padding:18px}
+.stage .mono{position:absolute;left:15px;bottom:12px;padding:5px 9px;background:#f6faf6d9;color:var(--sub);border-radius:5px;pointer-events:none}
+.opt{color:var(--sub);font-size:14px;flex-wrap:wrap;gap:10px;margin:15px 0 25px}
+.opt label{display:inline-flex;align-items:center;gap:7px;min-height:32px}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--teal)}
+input[type=range]{width:100%;accent-color:var(--teal);margin:11px 0 0;height:22px}
+.slider label{font-size:14px;font-weight:600}
+.slider{padding:18px 0;border-top:1px solid var(--line)}
+.slider output{color:var(--teal)}
+#scale-note{color:var(--sub);font-size:14px;margin-top:8px;min-height:1.5em}
+aside{min-width:0}
+aside>small{display:block;margin:8px 0 12px}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.038em;font-weight:650;margin-bottom:14px}
+#select{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:18px 0 21px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#select button{text-align:left;justify-content:flex-start;border-color:var(--line);padding:11px 13px;gap:8px}
+#select button[aria-pressed=true]{border-color:var(--ink)}
+#select button span{font:500 12px/1 Consolas,monospace;color:var(--teal)}
+#select button[aria-pressed=true] span{color:var(--accent)}
+#mobile{display:none}
+.detail{align-items:flex-start;flex-direction:column;gap:9px;margin:19px 0 24px}
+.detail p{font-size:16px;color:var(--sub);line-height:1.52}
+.detail strong{font-weight:650;font-size:19px;font-variant-numeric:tabular-nums}
+.feature{gap:11px;border-top:1px solid var(--line);font-size:14px;padding:13px 0}
+.key{width:14px;height:14px;flex-shrink:0;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px #0000001a}
+.feature span:last-child{font-weight:600}
+footer{padding:19px clamp(17px,3vw,55px);border-top:1px solid var(--line);gap:12px;font-size:13px;color:var(--sub);flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:1080px){main{grid-template-columns:minmax(0,1fr) 300px}#select button{padding:9px;font-size:13px}h1{font-size:28px}.stage{height:clamp(330px,54vw,670px)}}
+@media(max-width:830px){main{display:flex;flex-direction:column;gap:4px;padding-top:12px}.stage{height:clamp(285px,75vw,540px)}#select,aside>small,aside h1,header p{display:none}header{padding:13px 17px}.wordmark{font-size:14px}.wordmark svg{width:29px;height:29px}#mobile{display:block;width:100%;min-height:44px;border-color:#b5c9c3;font-size:16px;background:#fff;margin-bottom:10px}nav{gap:5px}.choices,.tools{gap:0;padding:2px}nav button,.tools button{min-height:40px;padding:7px 9px;font-size:14px}.opt{margin:10px 0 14px}.slider{padding:12px 0}#scale-note,.opt{font-size:13px}.detail{margin:10px 0 18px;border-top:1px solid var(--line);padding-top:16px}#hint{display:none}.detail p{font-size:15px}}
+@media(max-width:540px){.stage .mono{display:none}}@media(max-width:430px){main{padding:11px 12px}.tools button,nav button{padding:6px 8px;min-height:38px;font-size:13px}.tools button{min-width:32px}.stage .mono{font-size:10px;bottom:5px;left:5px}.opt{gap:7px}.opt label{font-size:13px}}
+@media(max-width:354px){nav button,.tools button{padding-inline:6px;font-size:12px}.tools button{min-width:26px}.opt{gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="wordmark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#a9e6cb"/><path d="M6 8h20l-2 4H8zm4 7h12l-6 11z" fill="#0b2125"/></svg>THERMITE<span>V5</span></div><p>Assembly and service model &nbsp; / &nbsp; 12 December 2026</p></header>
+<main>
+<section aria-label="Interactive CAD assembly">
+<select id="mobile" aria-label="Select service view"></select>
+<nav aria-label="View controls">
+<div class="choices" id="camera"><button data-dir="iso">3D</button><button data-dir="front">Front</button><button data-dir="wall">Wall face</button></div>
+<div class="tools" id="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div>
+</nav>
+<div class="stage">
+<img id="alt" src="@open@" alt="Inside the Thermite prototype">
+<canvas tabindex="0" aria-label="3D assembly. Drag or use the arrow keys to rotate. Hold shift to pan. Use plus or minus to zoom and 0 to fit."></canvas>
+<div class="mono" id="stage-label">INSIDE THE CASE</div>
+</div>
+<div class="opt">
+<label><input type="checkbox" id="cover">Cover</label>
+<label><input type="checkbox" id="cables" checked>Leads</label>
+<label><input type="checkbox" id="screws" checked>Fasteners</label>
+<span id="hint">Drag to orbit · Shift-drag to pan · scroll to zoom</span>
+</div>
+<div class="slider"><label for="split"><span id="slider-label">Separate layers</span><output id="percent">0%</output></label>
+<input type="range" min="0" max="100" step="1" value="0" id="split">
+<p id="scale-note"></p></div>
+</section>
+<aside>
+<small>SELECT A VIEW</small>
+<h1>Service model</h1>
+<div id="select" role="group" aria-label="Service view"></div>
+<div class="detail" aria-live="polite"><small id="kicker"></small><strong id="measure"></strong><p id="detail"></p></div>
+<div id="legend"></div>
+</aside>
+</main>
+<footer><span>Fit reference only. Inspect actual parts before assembly. Switch off and unplug before service.</span><span id="source">Inventor and KiCad geometry · millimetres</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:false,preserveDrawingBuffer:true});
+const data=@CATALOG@;
+const bin="@MESH@";
+const base='chassis dock pins tray radar rails rfix board bfix sled cpu bolts sfix';
+const notes={
+ frame:['15575e','Chassis and corner posts'],
+ snap:['efaa48','Snap dock and release tabs'],
+ seat:['52858b','Radar tray and controller sled'],
+ guard:['b1d4cf','One-piece radar keeper'],
+ pcb:['177665','Carrier with six test pads'],
+ radar:['163039','Radar module'],
+ gold:['e1ad3b','Antenna face toward wall'],
+ pack:['ffb41b','StickC-Plus2 with internal cell'],
+ bezel:['dce9e6','Front cover and access opening']
+};
+const views=[
+ ['Inside','Inside the housing',base,[14,-17],false,true,0,'118 × 92 × 25.6 mm case','With the arrow up, the radar is on the left and the battery-powered Stick is on the right. Both leads route below the modules. The carrier can lift between the two after unplugging both leads.',['radar','pcb','pack','snap']],
+ ['Assembled','Complete device',base,[23,-23],true,true,0,'126 × 98 × 28.6 mm docked','Depth excludes pin tips. The upper edge of the controller is recessed 4.3 mm behind the front plane. Pressure belongs on the four corner rings. Keep force off the electronics.',['bezel','pack','frame','snap']],
+ ['Radar','Radar and keeper','tray radar rails rfix',[27,-8],false,false,0,'16 × 45 mm radar seat','Remove the cover and unplug the sensor. Undo the four nylon screws. Lift the keeper, then hold the board at the two side recesses. Check the wall-face view for antenna orientation.',['radar','guard','seat','gold']],
+ ['Controller','Controller and sled','sled cpu bolts sfix',[34,-19],false,false,0,'42 × 56.5 mm controller sled','The Stick mounts from beneath with two M2 bolts at 16 mm centres. Verify the actual insert depth. Four separate screws fasten the loaded sled to the chassis.',['pack','seat']],
+ ['Sled lift','Controller removal',base,[41,-15],true,false,75,'26 mm simulated lift','Unplug W1 at the controller and move the cable aside. Remove the four sled screws. Lift the sled and controller straight through the bezel. The radar stays mounted.',['bezel','pack','seat']],
+ ['Electronics','Wiring and carrier','cpu radar board',[11,-14],false,true,0,'26 × 46 mm interface board','J1 on the right goes to the Stick. J2 on the left goes to the radar. The cable ends solder to the carrier and unplug at the modules. Verify all signals on the actual parts.',['radar','pcb','pack']],
+ ['Wall dock','Dock and steel pins','dock pins',[22,-19],false,false,0,'102 × 76 mm pin pattern','The printed ears catch the case. Four separate flat-head tacks hold the dock to the panel. Tip projection is about 6 mm. Fit on a supported scrap sample before testing a load.',['snap']],
+ ['Exploded','Separated components',base,[32,-48],true,false,100,'14 mm Inventor parameter','Select the parts by view for a closer look. The layer spacing follows the Inventor Explode parameter. The rigid tabs are shown in their resting shape. Leads are omitted in separated views.',['bezel','guard','seat','frame','snap']]
+];
+const alternatives=['@open@','@closed@','@exrad@','@ctrl@','@service@','@elec@','@dock@','@exploded@'];
+const hardware=new Set(['rfix','bfix','bolts','sfix','pins','lidfix']);
+let id=0,yaw=14,pitch=-17,mag=1,panX=0,panY=0,dir='iso',queued=false,engine=false;
+const defs=data.instances;
+for(const i of defs) {
+ i.mesh=data.parts[i.mesh];
+ i.rgb=[0,2,4].map(k=>parseInt(i.color.slice(k,k+2),16)/255);
+}
+const dom=(tag,t)=>{const q=document.createElement(tag);if(t!=null)q.textContent=t;return q};
+const label=(k,t)=>{$(k).textContent=t};
+function reset(view) {
+ id=view;
+ const [short,name,keys,angles,cover,cables,split,measure,text,legend]=views[id];
+ $('mobile').value=id;
+ [...$('select').children].forEach((e,j)=>e.setAttribute('aria-pressed',String(j===view)));
+ $('cover').checked=cover;$('cables').checked=cables;$('screws').checked=true;
+ $('split').value=split;
+ label('stage-label',name.toUpperCase());label('kicker',name.toUpperCase());
+ label('measure',measure);label('detail',text);
+ $('legend').replaceChildren();
+ for(const n of legend){const z=dom('div'),k=dom('span');k.style.setProperty('--c','#'+notes[n][0]);k.className='key';z.className='feature';z.append(k,dom('span',notes[n][1]));$('legend').append(z)}
+ $('alt').src=alternatives[id];$('alt').alt=name;
+ label('slider-label',view===4?'Lift the sled':'Separate layers');
+ mag=1;
+ camera('iso');
+}
+function camera(state) {
+ panX=panY=0;dir=state;
+ if(dir==='iso')[yaw,pitch]=views[id][3];
+ else if(dir==='front'){yaw=0;pitch=0}
+ else if(dir==='wall'){yaw=180;pitch=0}
+ request()
+}
+function objects(){
+ const subset=new Set(views[id][2].split(' '));
+ const movable=[0,1,7].includes(id),lift=id===4,electronics=id===5,dock=id===6;
+ const frac=Number($('split').value)/100;
+ $('split').disabled=electronics||dock;
+ $('cover').disabled=!movable;
+ $('cables').disabled=(!movable&&!electronics)||frac>0;
+ $('screws').disabled=electronics;
+ if($('cover').checked && (movable||lift)){subset.add('lid');subset.add('lidfix')}
+ if($('cables').checked && !$('cables').disabled){subset.add('wire1');subset.add('wire2')}
+ if(lift){subset.delete('sfix');subset.add('wire2')}
+ if(!$('screws').checked)for(const i of hardware)subset.delete(i);
+ const spaced=frac>0;
+ label('percent',lift?Math.round(frac*260)/10+' mm':Math.round(frac*100)+'%');
+ document.querySelector('.slider').hidden=electronics||dock;
+ let guide=lift?'Controller lead and sled screws removed for this view.':
+   spaced?'Separated for inspection. Leads are hidden.':'Installed spacing. Rotate to inspect clearances.';
+ label('scale-note',guide);
+ const list=[];
+ for(const part of defs){
+  if(!subset.has(part.group))continue;
+  let dz=lift?(['cpu','sled','bolts'].includes(part.group)?26*frac:0):
+   frac*(id===2?13:id===3?17:14)*part.explode;
+  part.t=[part.position[0],part.position[1],part.position[2]+dz];
+  list.push(part);
+ }
+ return list
+}
+function request() {
+ for(const b of $('camera').children)b.setAttribute('aria-pressed',String(b.dataset.dir===dir));
+ if(queued||!engine)return;
+ queued=true;requestAnimationFrame(()=>{queued=false;if(engine)draw()})
+}
+for(const [i,v] of views.entries()){
+ const b=dom('button');b.type='button';b.append(dom('span',String(i+1).padStart(2,'0')),dom('div',v[0]));b.onclick=()=>reset(i);$('select').appendChild(b);
+ const o=dom('option',v[1]);o.value=i;$('mobile').appendChild(o)
+}
+$('mobile').onchange=e=>reset(Number(e.target.value));
+for(const b of $('camera').children)b.onclick=()=>camera(b.dataset.dir);
+for(const k of ['cover','cables','screws','split'])$(k).oninput=request;
+function pan(x,y){
+ panX=Math.min(.7,Math.max(-.7,panX+x/canvas.clientWidth));
+ panY=Math.min(.7,Math.max(-.7,panY+y/canvas.clientHeight));
+ request()
+}
+function zoom(f,x=0,y=0){
+ const was=mag;mag=Math.min(5,Math.max(.6,mag*f));
+ pan((x-panX*canvas.clientWidth)*(1-mag/was),(y-panY*canvas.clientHeight)*(1-mag/was));
+}
+$('minus').onclick=()=>zoom(1/1.2);$('plus').onclick=()=>zoom(1.2);
+$('fit').onclick=()=>{mag=1;panX=panY=0;request()};
+function orbit(x,y) {
+ yaw=(yaw+x)%360;pitch=Math.min(88,Math.max(-88,pitch+y));dir='orbit';request()
+}
+const pointers=new Map();
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])};
+canvas.onpointermove=e=>{
+ const a=pointers.get(e.pointerId);if(!a)return;
+ const b=[e.clientX,e.clientY];
+ if(pointers.size===1){if(e.shiftKey)pan(b[0]-a[0],b[1]-a[1]);else orbit((a[0]-b[0])*.6,(b[1]-a[1])*.6)}
+ if(pointers.size===2){
+  const q=[...pointers.entries()].find(r=>r[0]!==e.pointerId)[1];
+  const dist=p=>Math.hypot(q[0]-p[0],q[1]-p[1]);
+  if(dist(a)>4) {const c=canvas.getBoundingClientRect();zoom(dist(b)/dist(a),(a[0]+q[0]-c.width)/2-c.left,(a[1]+q[1]-c.height)/2-c.top);pan((b[0]-a[0])/2,(b[1]-a[1])/2)}
+ }
+ pointers.set(e.pointerId,b)
+};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{pointers.delete(e.pointerId)};
+canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(-Math.min(220,Math.max(-220,e.deltaY))*.0018),e.offsetX-canvas.clientWidth/2,e.offsetY-canvas.clientHeight/2)};
+canvas.onkeydown=e=>{
+ if(e.shiftKey&&e.key.startsWith('Arrow'))pan(e.key==='ArrowLeft'?-28:e.key==='ArrowRight'?28:0,e.key==='ArrowUp'?-28:e.key==='ArrowDown'?28:0);
+ else if(e.key==='ArrowLeft')orbit(10,0);else if(e.key==='ArrowRight')orbit(-10,0);
+ else if(e.key==='ArrowDown')orbit(0,10);else if(e.key==='ArrowUp')orbit(0,-10);
+ else if(e.key==='+'||e.key==='=')zoom(1.2);else if(e.key==='-')zoom(1/1.2);
+ else if(e.key==='0'){mag=1;camera('iso')}else return;
+ e.preventDefault()
+};
+
+const renderVertex='#version 300 es\n'+[
+'layout(location=0) in vec3 xyz;',
+'layout(location=1) in vec3 normal;',
+'uniform mat3 rot;',
+'uniform vec3 scale, center, at;',
+'out vec3 nrm;',
+'void main(){',
+' vec3 q=rot*(xyz*0.005+at);',
+' gl_Position=vec4((q-center)*scale,1.);',
+' nrm=rot*normal;',
+'}'].join('\n');
+const renderFragment='#version 300 es\n'+[
+'precision highp float;',
+'in vec3 nrm;',
+'uniform vec3 albedo;',
+'layout(location=0) out vec4 base;',
+'layout(location=1) out vec4 normals;',
+'void main(){',
+' vec3 n=normalize(nrm);',
+' float a=max(0.,dot(n,vec3(-.54,.65,.536)));',
+' float b=max(0.,dot(n,vec3(.81,.28,.51)));',
+' float edge=max(0.,dot(n,vec3(.44,.84,-.31)));',
+' float gloss=max(0.,dot(n,vec3(-.31,.37,.87)));',
+' float light=.58+.4*a+.18*b+.16*edge+.047*n.z+.053*n.y;',
+' float spec=.05*pow(gloss,12.)+.07*pow(edge,5.)+.042*pow(1.-max(n.z,0.),3.);',
+' base=vec4(albedo*light+spec,1.);normals=vec4(n*.5+.5,1.);',
+'}'].join('\n');
+const postVertex='#version 300 es\n'+[
+'out vec2 uv;',
+'void main(){',
+' uv=vec2(float((gl_VertexID << 1) & 2),float(gl_VertexID & 2));',
+' gl_Position=vec4(uv*2.-1.,0.,1.);',
+'}'].join('\n');
+const postFragment='#version 300 es\n'+[
+'precision highp float;',
+'in vec2 uv;',
+'out vec4 result;',
+'uniform highp sampler2D base, normals, depth;',
+'uniform vec2 pixel;',
+'uniform float pxMM;',
+'void main(){',
+' vec4 paint=texture(base,uv);',
+' if(paint.a<.01){result=vec4(0.);return;}',
+' vec3 n=normalize(texture(normals,uv).rgb*2.-1.);',
+' float z=texture(depth,uv).r;',
+' float oc=0.;',
+' float ph=6.2831853*fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));',
+' vec2 dir=vec2(cos(ph),sin(ph));',
+' for(int i=0;i<24;i++){',
+'  float r=max(1.2,(.13+.008*float(i*i))*pxMM);',
+'  dir=mat2(-.73737,.67549,-.67549,-.73737)*dir;',
+'  vec2 dd=round(dir*r);float nextZ=texture(depth,uv+dd*pixel).r;',
+'  vec3 gap=vec3(dd,(z-nextZ)*512.*pxMM);',
+'  float l=length(gap);',
+'  if(nextZ<.999 && l>.01)oc+=max(0.,dot(n,gap)/l-.08)*min(1.,7.*r/l);',
+' }',
+' float shade=max(.42,1.-oc*.078);',
+' result=vec4(paint.rgb*shade,paint.a);',
+'}'].join('\n');
+const gl=ctx;
+let prog,post,fbo,dims=[],textures=[],vertex,present;
+function compile(v,f) {
+ const p=gl.createProgram();
+ for(const [type,src] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]) {
+  const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+  gl.attachShader(p,s);gl.deleteShader(s)
+ }
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p
+}
+const loc=(p,n)=>gl.getUniformLocation(p,n);
+function prepare(){
+ prog=compile(renderVertex,renderFragment);post=compile(postVertex,postFragment);
+ const buffer=gl.createBuffer();vertex=gl.createVertexArray();present=gl.createVertexArray();
+ const bytes=atob(bin),array=new Uint8Array(bytes.length);
+ for(let i=0;i<array.length;i++)array[i]=bytes.charCodeAt(i);
+ gl.bindVertexArray(vertex);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,array,gl.STATIC_DRAW);
+ gl.vertexAttribPointer(0,3,gl.SHORT,false,10,0);gl.vertexAttribPointer(1,3,gl.BYTE,true,10,6);
+ gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.bindVertexArray(null);
+ gl.useProgram(post);
+ ['base','normals','depth'].forEach((n,i)=>gl.uniform1i(loc(post,n),i));
+ dims=[];textures=[];fbo=gl.createFramebuffer();engine=true
+}
+function surface(w,h){
+ if(dims[0]===w&&dims[1]===h)return;
+ dims=[w,h];canvas.width=w;canvas.height=h;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+ for(const t of textures)gl.deleteTexture(t);
+ textures=[];
+ for(let i=0;i<3;i++){
+  const t=gl.createTexture();textures.push(t);
+  gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
+  const isDepth=i===2;
+  gl.texStorage2D(gl.TEXTURE_2D,1,isDepth?gl.DEPTH_COMPONENT24:gl.RGBA8,w,h);
+  for(const a of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,a,gl.NEAREST);
+  for(const a of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,a,gl.CLAMP_TO_EDGE);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,isDepth?gl.DEPTH_ATTACHMENT:gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,t,0)
+ }
+ gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1]);
+ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Drawing buffer unavailable')
+}
+function draw(){
+ const b=canvas.getBoundingClientRect(),dpr=Math.min(2.1,Math.max(2,window.devicePixelRatio||1),1920/Math.max(b.width,b.height));
+ const w=Math.max(4,Math.round(b.width*dpr)),h=Math.max(4,Math.round(b.height*dpr));
+ try{surface(w,h)}catch(e){fail(e);return}
+ const parts=objects();
+ const a=yaw*Math.PI/180,p=pitch*Math.PI/180,sa=Math.sin(a),ca=Math.cos(a),sp=Math.sin(p),cp=Math.cos(p);
+ const rot=[ca,-sa*sp,sa*cp,0,cp,sp,-sa,-ca*sp,ca*cp];
+ const lo=[1e6,1e6,1e6],hi=[-1e6,-1e6,-1e6];
+ for(const item of parts)for(let i=0;i<8;i++) {
+  const [x,y,z]=item.t.map((t,j)=>t+item.mesh.box[j+((i>>j)&1)*3]);
+  for(let j=0;j<3;j++){
+   const v=x*rot[j]+y*rot[j+3]+z*rot[j+6];
+   lo[j]=Math.min(lo[j],v);hi[j]=Math.max(hi[j],v)
+  }
+ }
+ const mid=lo.map((v,i)=>(v+hi[i])/2);
+ const sc=Math.min(.92*w/(hi[0]-lo[0]),.864*h/(hi[1]-lo[1]))*mag;
+ mid[0]-=panX*w/sc;mid[1]+=(.012+panY)*h/sc;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+ gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
+ gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.useProgram(prog);gl.bindVertexArray(vertex);
+ gl.uniformMatrix3fv(loc(prog,'rot'),false,rot);
+ gl.uniform3fv(loc(prog,'center'),mid);gl.uniform3f(loc(prog,'scale'),2*sc/w,2*sc/h,-1/256);
+ const color=loc(prog,'albedo'),pos=loc(prog,'at');
+ for(const obj of parts) {
+  gl.uniform3fv(color,obj.rgb);gl.uniform3fv(pos,obj.t);
+  gl.drawArrays(gl.TRIANGLES,obj.mesh.first,obj.mesh.count)
+ }
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindVertexArray(present);
+ gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(post);
+ textures.forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)});
+ gl.uniform2f(loc(post,'pixel'),1/w,1/h);gl.uniform1f(loc(post,'pxMM'),sc);
+ gl.drawArrays(gl.TRIANGLES,0,3);gl.bindVertexArray(null);
+ $('alt').hidden=true;
+}
+function fail(e){
+ if(e)console.warn('Static CAD view',String(e));
+ engine=false;
+ canvas.hidden=true;$('alt').hidden=false;
+ document.querySelector('.opt').hidden=true;document.querySelector('.slider').hidden=true;
+ document.querySelector('nav').hidden=true;
+ label('source','Static CAD views · 3D requires WebGL 2')
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});
+if(gl){try{prepare()}catch(e){fail(e)}}else fail();
+new ResizeObserver(request).observe(canvas.parentElement);
+reset(0);
+</script>
+</body></html>
