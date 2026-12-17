@@ -2,6 +2,8 @@
 * text=auto eol=lf
 outputs/** -text
 output/** -text
+cad/v1/** -text
+cad/v2/** -text
 *.bin binary
 *.3mf binary
 *.ipt binary

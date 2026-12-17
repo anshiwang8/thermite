@@ -1,5 +1,7 @@
 # Thermite
 
+**[Download V5 CAD (.zip)](https://github.com/anshiwang8/thermite/raw/main/cad/Thermite-V5-CAD.zip)** · [V5 STEP model](https://github.com/anshiwang8/thermite/raw/main/outputs/Thermite-V5/CAD/Thermite-V5.step) · [Browse CAD for V1–V5](cad/)
+
 **Can a small, battery-powered radar mounted on drywall report motion on the other side, and how can I tell when its readings are misleading?**
 
 I'm building Thermite to answer that question. The goal is a removable device that I can place against a test panel, read on its own screen, and inspect from a phone without a cloud service. I want to compare what the radar reports with what an observer knows happened in the room. A second experiment asks whether a person standing still or an object left in place needs a different kind of sensor.
@@ -44,6 +46,8 @@ The radar can report up to three positions, called **slots**. A slot can disappe
 
 | Revision | Main change |
 | --- | --- |
+| [V1](cad/v1/Readme.md) | Tested the enclosure concept in CAD with an LED indicator board and a snap-on wall plate. |
+| [V2](cad/v2/Readme.md) | Introduced the press-on drywall plate, loading tray and pin fit sample around the indicator board. |
 | [V3](outputs/Thermite-V3/Readme.md) | Put the radar in a printable enclosure with a carrier, external power and a wired connection to a host. |
 | [V4](outputs/Thermite-V4/Readme.md) | Added the StickC-Plus2, battery operation and a local phone map. The stacked layout made it harder to reach the radar. |
 | [V5](outputs/Thermite-V5/Engineering/Changes.md) | Moved the radar, carrier and controller side by side so each module can be serviced independently. Added a removable dock, a controller sled and several keeper sizes for different board thicknesses. |
